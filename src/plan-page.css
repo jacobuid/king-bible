@@ -8,6 +8,23 @@
 .header-profile-menu button{display:block;padding:10px 8px;text-align:left;width:100%;border-radius:var(--radius-sm)}
 .header-profile-menu button:hover{background:var(--accent)}
 .king-auth-account-dialog{width:min(90vw,580px)}
+.typeset-app .profile-account-modal{
+  width:min(92vw,42em);
+  max-width:calc(100vw - 32px);
+  height:min(85dvh,52rem);
+  max-height:calc(100dvh - 32px);
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  background:var(--card);
+  color:var(--card-foreground);
+}
+.typeset-app .profile-account-modal[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.typeset-app .profile-account-modal>h2{grid-row:1;grid-column:1;margin:0;padding:20px 24px;border-bottom:1px solid var(--border);background:var(--card)}
+.typeset-app .profile-account-content{grid-row:2;grid-column:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px 24px}
+.typeset-app .profile-account-modal::after{content:'';grid-row:3;grid-column:1;min-height:76px;border-top:1px solid var(--border);background:var(--card);pointer-events:none}
+.typeset-app .profile-account-modal>.king-auth-account-close{grid-row:3;grid-column:1;justify-self:end;align-self:center;z-index:1;float:none;margin:16px 24px;padding:10px 24px;min-height:44px;border:0;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground)}
 .typeset-app .plan-content{margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .plan-page{display:grid;gap:20px}
 .sidebar-compact-brand{display:none}
