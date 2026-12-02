@@ -1,4 +1,4 @@
-import {Award,LockKeyhole} from 'lucide-react'
+import {Award} from 'lucide-react'
 import {useSearchParams} from 'react-router-dom'
 import {Button} from './ui/button'
 import {awardRange} from '../lib/awards'
@@ -23,8 +23,7 @@ export function ProgressAwards({awards=[]}){
         const earned=visibleAwards.find(award=>award.year===year&&award.years===duration)
         const range=awardRange(year,duration)
         return <figure className={`reading-award ${earned?'is-earned':'is-locked'}`} key={duration}>
-          <div className="award-artwork">{artworkYears.includes(year)?<img src={`${base}images/awards/${year}-${duration}-year.png`} alt={`${metals[duration]} ${duration}-year Bible completion badge, ${range}`} width="256" height="256" loading="lazy"/>:<Award aria-hidden="true"/>}</div>
-          <figcaption><strong>{duration}-year plan</strong><span>{range}</span><small>{earned?'Earned':<><LockKeyhole size={12} aria-hidden="true"/> Not earned yet</>}</small></figcaption>
+          {earned?<><div className="award-artwork">{artworkYears.includes(year)?<img src={`${base}images/awards/${year}-${duration}-year.png`} alt={`${metals[duration]} ${duration}-year Bible completion badge, ${range}`} width="256" height="256" loading="lazy"/>:<Award aria-hidden="true"/>}</div><figcaption><strong>{duration}-year plan</strong><span>{range}</span><small>Earned</small></figcaption></>:<div className="award-placeholder" role="img" aria-label="Unearned award"/>}
         </figure>
       })}</div>
     </section>)}
