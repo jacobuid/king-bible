@@ -16,9 +16,9 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   const clampDay=day=>Math.max(1,Math.min(totalDays,day))
   const [selectedDay,setSelectedDay]=useState(()=>clampDay(planDay(today(),data.startDate)))
   const [currentDate,setCurrentDate]=useState(today)
-  const [compactCalendar,setCompactCalendar]=useState(()=>window.matchMedia('(max-width: 400px)').matches)
+  const [compactCalendar,setCompactCalendar]=useState(()=>window.matchMedia('(max-width: 480px)').matches)
   useEffect(()=>{
-    const media=window.matchMedia('(max-width: 400px)')
+    const media=window.matchMedia('(max-width: 480px)')
     const update=()=>setCompactCalendar(media.matches)
     update();media.addEventListener('change',update)
     return()=>media.removeEventListener('change',update)
