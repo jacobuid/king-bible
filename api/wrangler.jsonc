@@ -1,8 +1,19 @@
 {
- "$schema":"../node_modules/wrangler/config-schema.json",
- "name":"king-bible-api",
- "main":"worker.js",
- "compatibility_date":"2026-11-01",
- "vars":{"WEB_ORIGINS":"http://localhost:5173"},
- "d1_databases":[{"binding":"DB","database_name":"king-bible","database_id":"REPLACE_WITH_YOUR_D1_DATABASE_ID","migrations_dir":"migrations"}]
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "king-bible-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "WEB_ORIGINS": "https://jacobuid.github.io,http://localhost:5173"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "king-bible",
+      "database_id": "59cdb977-fe67-4bb0-a483-4f7e9d48a981",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "account_id": "32097cf71a4dc22f666dc6cf4bac21ab",
+  "workers_dev": true
 }

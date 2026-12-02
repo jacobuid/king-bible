@@ -34,9 +34,13 @@ The frontend deploys to GitHub Pages through `.github/workflows/web.yml`, follow
 
 ## Cloud saves: Kingflix pattern
 
+Production frontend: https://jacobuid.github.io/king-bible/ . API: https://king-bible-api.jacobuid-king-videos.workers.dev . The Worker uses the same Cloudflare account as the sister apps and a separate `king-bible` D1 database. Deployment credentials are stored in GitHub Actions secrets; they are not part of the source.
+
 Inspected the sister repo `../king-videos` (Kingflix), particularly its API auth verifier, D1 progress queries and King Auth migration documentation. This app follows its Cloudflare Worker + D1 pattern, keyed by the centrally verified King Auth account UUID. It uses its own `king-bible` database and does not access Kingflix viewing data or media storage. No B2 bucket is needed for checklist data.
 
-1. Run `npx wrangler d1 create king-bible` and put the returned database ID into `api/wrangler.jsonc`.
+For a separate installation (the production database is already configured):
+
+1. Run `npx wrangler d1 create <new-database-name>` and put the returned database name and ID into `api/wrangler.jsonc`.
 2. Set `WEB_ORIGINS` in that file to a comma-separated list of exact frontend origins, including `http://localhost:5173` for development.
 3. Run `npx wrangler d1 migrations apply king-bible --local --config api/wrangler.jsonc`, then `npm run dev:api`.
 4. Copy `.env.example` to `.env.local`, set `VITE_API_URL=http://localhost:8787`, and restart Vite.
@@ -44,6 +48,6 @@ Inspected the sister repo `../king-videos` (Kingflix), particularly its API auth
 
 Every API request verifies the bearer credential with King Auth and requires a verified email. The server derives the database owner from that verified session, never from a client-supplied ID. Responses are private/no-store and CORS is limited to configured frontend origins. Auth service failures deny access.
 
-Without `VITE_API_URL`, sign-in is still required but progress is browser-local. Cloud initialization must succeed before editing account data when an API is configured; failed saves retain the device copy for retry. Concurrent devices use last successful write wins. Export progress for a portable backup. No cloud database or hosting resources have been provisioned by this repository setup. The browser gate controls the app UI; static assets remain public, while private cloud data is authorized by the Worker on every request.
+Without `VITE_API_URL`, sign-in is still required but progress is browser-local. Cloud initialization must succeed before editing account data when an API is configured; failed saves retain the device copy for retry. Concurrent devices use last successful write wins. Export progress for a portable backup. The browser gate controls the app UI; static assets remain public, while private cloud data is authorized by the Worker on every request.
 
 The shadcn component sources live in `src/components/ui`; configuration is in `components.json`. Add components with `npx shadcn@latest add <component>`.
