@@ -1,6 +1,20 @@
 /* Card content uses horizontal layouts where the shadcn default is vertical. */
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
+.progress-awards{margin-top:32px;text-align:center}
+.typeset-app .progress-awards>h2{margin:0 0 6px}
+.award-year{margin-top:24px;padding:20px 12px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card)}
+.typeset-app .award-year>h3{margin:0 0 12px}
+.award-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reading-award{margin:0;min-width:0}
+.award-artwork{aspect-ratio:1;display:grid;place-items:center;max-width:200px;margin-inline:auto}
+.award-artwork img{display:block;width:100%;height:100%;object-fit:contain}
+.reading-award.is-locked .award-artwork{filter:grayscale(1);opacity:.35}
+.award-artwork>svg{width:70%;height:70%;color:var(--secondary)}
+.reading-award figcaption{display:flex;flex-direction:column;gap:3px;font-size:.875em}
+.reading-award figcaption>span,.reading-award small{color:var(--muted-foreground)}
+.reading-award small{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.8em}
+@media(max-width:400px){.award-grid{gap:4px}.award-year{padding-inline:8px}.reading-award figcaption{font-size:.75em}}
 .content>.year-card{margin-top:24px}
 .quick-stats>div>svg{box-sizing:content-box;width:32px;height:32px;min-width:32px;padding-inline:8px;flex-shrink:0;color:var(--secondary)}
 @media(min-width:601px){.typeset-app .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
