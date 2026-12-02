@@ -11,7 +11,18 @@
 .reading-award{margin:0;min-width:0}
 .award-artwork{aspect-ratio:1;display:grid;place-items:center;max-width:200px;margin-inline:auto}
 .award-artwork img{display:block;width:100%;height:100%;object-fit:contain}
-.award-placeholder{aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--muted);width:85%;max-width:170px;margin:7.5% auto}
+.award-placeholder{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--muted);color:var(--muted-foreground);width:130px;max-width:100%;margin:24px auto}
+.award-placeholder>span{font-size:2.5em;font-weight:500}
+.award-placeholder:hover{background:var(--accent);color:var(--accent-foreground)}
+.award-dialog-overlay{position:fixed;inset:0;z-index:50;background:var(--overlay)}
+.award-dialog{position:fixed;z-index:51;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,32em);max-height:85dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--popover-shadow);overflow:hidden}
+.award-dialog>header,.award-dialog>footer{padding:20px 24px}
+.award-dialog>header{border-bottom:1px solid var(--border)}
+.typeset-app .award-dialog>header h2{margin:0 0 6px}
+.award-dialog>header p{color:var(--muted-foreground)}
+.award-dialog-body{padding:20px 24px;overflow-y:auto;overscroll-behavior:contain}
+.award-dialog-body p+p{margin-top:14px}
+.award-dialog>footer{display:flex;justify-content:flex-end;border-top:1px solid var(--border)}
 .award-artwork>svg{width:70%;height:70%;color:var(--secondary)}
 .reading-award figcaption{display:flex;flex-direction:column;gap:3px;font-size:.875em}
 .reading-award figcaption>span,.reading-award small{color:var(--muted-foreground)}
