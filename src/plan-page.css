@@ -1,8 +1,8 @@
-.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;max-width:1050px;margin-inline:auto}
-.app-topbar .brand{margin:0;color:var(--foreground);font-size:.875em;font-weight:600}
+.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;width:100%;margin-inline:auto;background:var(--color-stone-900);color:var(--color-stone-50);border-bottom:1px solid var(--color-stone-700)}
+.app-topbar .brand{margin:0;color:var(--color-stone-50);font-size:.875em;font-weight:600}
 .app-topbar .brand img{width:132px;height:auto}
 .header-profile{position:relative;flex-shrink:0}
-.header-profile-trigger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);padding:3px;overflow:hidden}
+.header-profile-trigger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--color-stone-700);border-radius:var(--radius-full);background:var(--color-stone-800);color:var(--color-stone-50);padding:3px;overflow:hidden}
 .header-profile-trigger .king-auth-avatar{display:block;margin:0;width:36px;height:36px;object-fit:cover;border-radius:var(--radius-full)}
 .header-profile-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:220px;max-width:min(85vw,340px);overflow-wrap:anywhere}
 .header-profile-menu button{display:block;padding:10px 8px;text-align:left;width:100%;border-radius:var(--radius-sm)}
