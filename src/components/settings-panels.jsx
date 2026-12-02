@@ -12,8 +12,8 @@ export function SettingsPanels({appearance,plan}) {
   },[])
   return <Tabs.Root defaultValue="appearance" orientation={vertical?'vertical':'horizontal'} className="settings-panels">
     <Tabs.List className="settings-section-tabs" aria-label="Settings sections">
-      <Tabs.Trigger value="appearance"><Palette size={20}/><span>Appearance</span></Tabs.Trigger>
-      <Tabs.Trigger value="plan"><CalendarDays size={20}/><span>Reading plan</span></Tabs.Trigger>
+      <Tabs.Trigger value="appearance"><Palette size={20}/><span>App</span></Tabs.Trigger>
+      <Tabs.Trigger value="plan"><CalendarDays size={20}/><span>Plan</span></Tabs.Trigger>
     </Tabs.List>
     <div className="settings-panel-content">
       <Tabs.Content value="appearance">{appearance}</Tabs.Content>
