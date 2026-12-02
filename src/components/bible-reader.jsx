@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight} from 'lucide-react'
 import {Card} from './ui/card'
 import {Button} from './ui/button'
-import {PassagePicker} from './passage-picker'
+import {PassagePanel} from './passage-panel'
 import {translations,fetchChapter,normalizeReading,adjacentChapter} from '../lib/bible'
 
 export function BibleReader({reading,onNavigate}) {
@@ -20,9 +20,8 @@ export function BibleReader({reading,onNavigate}) {
   const previous=adjacentChapter(location,-1),next=adjacentChapter(location,1)
   return <section className="bible-reader" aria-label="Bible reader">
     <div className="bible-heading"><BookOpen aria-hidden="true"/><div><h1>The Bible</h1></div></div>
-    <div className="bible-top-controls"><div className="field"><span>Translation</span><p className="bible-translation-name">King James Version (KJV)</p></div>
-    <PassagePicker reading={location} onSelect={go}/></div>
     <div className="bible-layout"><div className="bible-reading-panel" ref={chapterRef}>
+      <PassagePanel reading={location} onSelect={go}/>
       <Card className="scripture-card" aria-busy={loading}><div className="scripture-heading"><div><h2>{location.book} {location.chapter}</h2><p className="muted">{translations.find(item=>item.id===translation).label}</p></div></div>
         {loading&&<p role="status" className="muted">Loading chapter…</p>}
         {error&&<div role="alert"><p>{error}</p><Button variant="outline" onClick={()=>setRetry(value=>value+1)}>Try again</Button></div>}
