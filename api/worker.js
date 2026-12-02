@@ -20,7 +20,7 @@ export default {async fetch(request,env){
  const text=await request.text();if(text.length>16000)return reply({error:'Request too large'},413)
  let data;try{data=JSON.parse(text)}catch{return reply({error:'Invalid JSON'},400)}
  if(!validProgress(data))return reply({error:'Invalid reading progress'},400)
- const clean={completed:data.completed,startDate:data.startDate,planYears:data.planYears||1,...(data.chapters?{chapters:data.chapters}:{})}
+ const clean={completed:data.completed,startDate:data.startDate,planYears:data.planYears||1,planType:data.planType||'canonical',...(data.chapters?{chapters:data.chapters}:{})}
  await env.DB.prepare('INSERT INTO bible_progress(user_id,data) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated_at=CURRENT_TIMESTAMP').bind(id,JSON.stringify(clean)).run();return reply({ok:true})
  }
  return reply({error:'Method not allowed'},405)

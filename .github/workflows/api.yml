@@ -2,7 +2,7 @@ name: API
 on:
   push:
     branches: [main]
-    paths: ['api/**', 'src/lib/plan.js', 'scripts/verify-api.mjs', 'package*.json', '.github/workflows/api.yml']
+    paths: ['api/**', 'src/lib/plan.js', 'src/lib/chronology.js', 'scripts/verify-api.mjs', 'package*.json', '.github/workflows/api.yml']
   workflow_dispatch:
 permissions:
   contents: read
