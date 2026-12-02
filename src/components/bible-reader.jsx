@@ -26,7 +26,7 @@ export function BibleReader({reading,onNavigate}) {
         {loading&&<p role="status" className="muted">Loading chapter…</p>}
         {error&&<div role="alert"><p>{error}</p><Button variant="outline" onClick={()=>setRetry(value=>value+1)}>Try again</Button></div>}
         {result&&<><article className="scripture-verses" aria-label={`${location.book} chapter ${location.chapter}`}>{result.verses.map(verse=><p key={verse.number}><sup className="verse-number">{verse.number}</sup>{verse.text||<span className="muted">This verse is not included in this translation.</span>}</p>)}</article><footer className="bible-attribution"><span>{result.translation} · {result.attribution}</span>{result.licenses.map((license,i)=><a key={i} href={license.url} target="_blank" rel="noreferrer">{license.name}</a>)}<a href="https://fetch.bible/" target="_blank" rel="noreferrer">Text provided by fetch.bible</a></footer></>}
-      </Card><nav className="bible-chapter-nav" aria-label="Chapter navigation"><Button variant="outline" disabled={!previous} onClick={()=>go(previous)}><ChevronLeft/> Previous chapter</Button><Button variant="outline" disabled={!next} onClick={()=>go(next)}>Next chapter <ChevronRight/></Button></nav>
+      </Card><nav className="bible-chapter-nav" aria-label="Chapter navigation"><Button variant="outline" aria-label="Previous chapter" disabled={!previous} onClick={()=>go(previous)}><ChevronLeft/> Prev</Button><Button variant="outline" aria-label="Next chapter" disabled={!next} onClick={()=>go(next)}>Next <ChevronRight/></Button></nav>
     </div></div>
   </section>
 }
