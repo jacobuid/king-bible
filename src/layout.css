@@ -2,6 +2,7 @@
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
 .content>.year-card{margin-top:24px}
+.quick-stats>div>svg{width:32px;height:32px;min-width:32px;flex-shrink:0;color:var(--secondary)}
 .page-footer>svg{width:24px;height:24px;flex-shrink:0;color:var(--secondary)}
 .settings-card .field:has(+ :is(#plan-type-help,#plan-length-help)){margin-bottom:6px}
 .settings-card>:is(#plan-type-help,#plan-length-help){margin-top:0}
