@@ -36,12 +36,14 @@
 .bible-chapter-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:767px){.bible-reader{padding-bottom:100px}}
 
-.passage-panel{justify-self:start;max-width:100%;min-width:0}
-.passage-panel.is-open{justify-self:stretch;padding:16px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground)}
-.typeset-app .passage-panel-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;white-space:normal;text-align:left}
-.passage-panel-trigger svg{width:18px;flex-shrink:0}
-.passage-panel.is-open .passage-panel-trigger{width:100%}
-.passage-panel-content{margin-top:12px;min-width:0}
+.passage-panel{justify-self:stretch;width:100%;min-width:0;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);transition:padding .3s ease}
+.passage-panel.is-open{padding-block:12px}
+.typeset-app .passage-panel-trigger{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;white-space:normal;text-align:center;border:0;box-shadow:none;background:transparent}
+.passage-panel-content{display:grid;grid-template-rows:0fr;opacity:0;min-width:0;visibility:hidden;transition:grid-template-rows .3s ease,opacity .3s ease,visibility .3s}
+.passage-panel.is-open .passage-panel-content{grid-template-rows:1fr;opacity:1;visibility:visible}
+.passage-panel-inner{min-height:0;overflow:hidden}
+.passage-panel-heading{padding-top:12px}
+@media(prefers-reduced-motion:reduce){.passage-panel,.passage-panel-content{transition:none}}
 .passage-panel-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:36px}
 .passage-book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;max-height:280px;overflow-y:auto;overscroll-behavior:contain;padding:4px}
 .typeset-app .passage-book-grid button{height:auto;min-height:44px;white-space:normal;padding:8px;font-size:.875em}
