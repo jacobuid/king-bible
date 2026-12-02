@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+dist/
+dist-api/
+.env*
+!.env.example
+.wrangler/
+api/.dev.vars

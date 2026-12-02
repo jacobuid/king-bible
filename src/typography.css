@@ -1,0 +1,49 @@
+/* App preset for shadcn/typeset. All text follows this one size and rhythm. */
+.typeset-app {
+  --typeset-font-body: ui-sans-serif, system-ui, sans-serif;
+  --typeset-font-heading: var(--typeset-font-body);
+  --typeset-font-mono: ui-monospace, monospace;
+  --typeset-size: calc(1rem * var(--app-text-scale, 1));
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+
+/* shadcn components and King Auth forms share the surrounding Typeset size. */
+.typeset-app :where(button, input, select, textarea, [data-slot="card-title"], [data-slot="card-description"]) {
+  font: inherit;
+}
+.typeset-app :where(small, .fineprint, .save-status, .eyebrow, .section-kicker, .brand, .page-footer) {
+  font-size: .875em;
+}
+.typeset-app :where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+.typeset-app :where(p, label, a, button, small, strong, span) { overflow-wrap: anywhere; }
+.typeset-app :where(strong) { font-weight: 600; }
+.typeset-app .ring strong { font-size: 1.75em; line-height: 1.3; }
+.typeset-app .ring small { font-size: .75em; }
+.typeset-app .ring { width: 8em; height: 8em; }
+.typeset-app .ring > div { width: 6.3em; height: 6.3em; }
+.typeset-app .verse > span { font-size: 2em; line-height: 1; }
+.typeset-app .verse blockquote { border: 0; padding: 0; }
+.typeset-app .text-preview { padding: 1em; border-radius: var(--radius-sm); background: var(--color-muted); }
+.typeset-app .hero { height: auto; min-height: 285px; padding-bottom: 60px; }
+.typeset-app .hero-copy { max-width: 100%; }
+.typeset-app .hero h1 { max-width: 24ch; }
+.typeset-app .sidebar { overflow-y: auto; }
+.typeset-app :where(.quick-stats > div, .testament, .reading, .section-title, .section-kicker) { min-width: 0; }
+.typeset-app :where(.testament > div:last-child, .reading label, .next-reading > div) { min-width: 0; }
+.typeset-app :where(.section-kicker, .section-title, .testament-title, .auth-links) { flex-wrap: wrap; }
+.typeset-app :where(.passage-link, .section-kicker > span:first-child, .section-title > span) { white-space: normal; }
+.typeset-app .reading { flex-wrap: wrap; }
+.typeset-app .bottom-nav :is(button,a) { min-width: 0; }
+.typeset-app .bottom-nav span { font-size: .875em; }
+.typeset-app [data-slot="button"] { height: auto; min-height: 2.5em; white-space: normal; }
+.typeset-app .page-footer { padding-bottom: max(110px, 7em); }
+@media(max-width:600px) {
+  .typeset-app .year-card { flex-direction: column; text-align: center; }
+  .typeset-app .year-copy { width: 100%; }
+  .typeset-app .quick-stats { grid-template-columns: minmax(0, 1fr); }
+  .typeset-app .hero-copy { padding-top: 0; }
+}
+@media(min-width:768px) {
+  .typeset-app .page-footer { padding-bottom: 28px; }
+}

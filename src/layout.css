@@ -1,0 +1,22 @@
+/* Card content uses horizontal layouts where the shadcn default is vertical. */
+.year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
+.settings-card,.chapter-card{gap:0}
+.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.auth-gate-card{width:min(100%,30em);padding:clamp(22px,5vw,40px);gap:20px;min-width:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.auth-gate-card .brand{display:flex;align-items:center;gap:10px;color:var(--muted-foreground);margin-bottom:0}
+.brand-wordmark img{display:block;margin:0;width:100%;height:auto;object-fit:contain}
+.auth-gate-card .brand-wordmark{width:min(100%,260px);align-self:center}
+.sidebar .brand-wordmark{width:100%}
+.brand-compact{display:inline-flex;align-items:center;gap:10px}
+.brand-compact img{display:block;margin:0;width:132px;height:auto;object-fit:contain;flex-shrink:0}
+.auth-gate-card h1{margin:0}
+.auth-gate-card .sign-in-form>h2{text-align:center}
+.auth-gate-card .sign-in-form label:has(input[name="rememberMe"]){font-size:.875em;color:var(--muted-foreground);margin-block:12px}
+.auth-gate-card>p{margin:0}
+.auth-gate-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.auth-gate-card .auth-back{color:var(--primary);text-decoration:underline}
+.auth-mark{color:var(--primary);width:36px;height:36px}
+[data-slot="progress"]{background:var(--card);height:8px}
+[data-slot="progress-indicator"]{background:linear-gradient(105deg,var(--hero-start),var(--hero-end))}
+.reading [data-slot="checkbox"]{width:22px;height:22px}
+@media(max-width:400px){.content{padding:0 14px}.year-card{gap:14px;padding:23px 15px}.ring{width:100px;height:100px}.ring>div{width:78px;height:78px}.quick-stats>div{padding:15px 10px;gap:8px}.section-title{flex-wrap:wrap}}

@@ -1,0 +1,121 @@
+.app-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;max-width:1050px;margin-inline:auto}
+.app-topbar .brand{margin:0;color:var(--foreground);font-size:.875em;font-weight:600}
+.app-topbar .brand img{width:132px;height:auto}
+.header-profile{position:relative;flex-shrink:0}
+.header-profile-trigger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);padding:3px;overflow:hidden}
+.header-profile-trigger .king-auth-avatar{display:block;margin:0;width:36px;height:36px;object-fit:cover;border-radius:var(--radius-full)}
+.header-profile-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:220px;max-width:min(85vw,340px);overflow-wrap:anywhere}
+.header-profile-menu button{display:block;padding:10px 8px;text-align:left;width:100%;border-radius:var(--radius-sm)}
+.header-profile-menu button:hover{background:var(--accent)}
+.king-auth-account-dialog{width:min(90vw,580px)}
+.typeset-app .plan-content{margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.plan-page{display:grid;gap:20px}
+.sidebar-compact-brand{display:none}
+.app:not(.plan-active) .content{margin-top:0}
+.sidebar nav a,.bottom-nav a{text-decoration:none}
+@media(max-width:767px){
+  .typeset-app .bottom-nav{
+    color-scheme:dark;
+    background:var(--color-stone-900);
+    color:var(--color-stone-50);
+    border-top-color:var(--color-stone-700);
+  }
+  .typeset-app .bottom-nav :is(button,a){color:var(--color-stone-300)}
+  .typeset-app .bottom-nav :is(button,a).active{background:var(--color-stone-700);color:var(--color-stone-50)}
+}
+@media(min-width:768px){
+  .typeset-app .sidebar{
+    color-scheme:dark;
+    --background:var(--color-stone-900);
+    --foreground:var(--color-stone-50);
+    --color-foreground:var(--color-stone-50);
+    --card:var(--color-stone-900);
+    --muted:var(--color-stone-800);
+    --muted-foreground:var(--color-stone-400);
+    --color-muted-foreground:var(--color-stone-400);
+    --border:var(--color-stone-700);
+    --accent-text:color-mix(in srgb,var(--primary) 35%,var(--color-stone-50));
+    background:var(--background);
+    color:var(--foreground);
+    border-right-color:var(--border);
+  }
+  .typeset-app .sidebar nav :is(button,a){color:var(--foreground)}
+  .typeset-app .sidebar nav :is(button,a).active{background:var(--color-stone-700);color:var(--color-stone-50)}
+  .typeset-app .sidebar-footer{border-top-color:var(--border)}
+}
+.daily-verse{position:relative;isolation:isolate;overflow:hidden;min-height:155px;display:block;padding:22px 22px 32px;background:color-mix(in srgb,var(--secondary) 35%,var(--card));border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:none}
+.daily-verse .verse-quote{display:block;color:var(--primary);opacity:.65;font-family:var(--typeset-font-heading);font-size:2.5em;line-height:.6}
+.typeset-app .daily-verse blockquote{position:relative;z-index:1;margin:6px 0 0;padding:0;border:0;max-width:80%;font-style:italic}
+.typeset-app .daily-verse blockquote p{margin:0}
+.daily-verse cite{display:block;font-size:.75em;font-style:normal;margin-top:10px;color:color-mix(in srgb,var(--muted-foreground) 80%,var(--card))}
+.week-card{display:block;gap:0;padding:18px 12px 14px;border-radius:var(--radius-lg);border:1px solid var(--border);border-top:3px solid var(--primary);background:var(--card)}
+.week-heading{padding:0 3px 16px}
+.typeset-app .week-heading h1{font-size:1.25em;line-height:1.4;margin:0}
+.typeset-app .week-heading p{margin-top:4px;font-size:.875em}
+.week-calendar{display:flex;align-items:center;gap:5px}
+.typeset-app .week-calendar>[data-slot="button"]{width:28px;min-width:28px;height:28px;min-height:28px;aspect-ratio:1;padding:0;border:0;border-radius:var(--radius-full);box-shadow:none;flex-shrink:0;background:var(--secondary);color:var(--secondary-foreground)}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1;min-width:0}
+.typeset-app .week-calendar>[data-slot="button"] svg{width:22px;height:22px;stroke-width:3}
+.week-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:8px 2px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--background);color:var(--foreground);font:inherit;font-size:.75em}
+.week-day strong{font-size:1em}
+.week-day span{font-size:.875em;text-align:center}
+.week-day.selected{border-color:var(--primary);background:var(--muted);color:var(--foreground);box-shadow:inset 0 2px var(--primary)}
+.week-day:disabled{opacity:.35;cursor:default}
+.calendar-check{width:10px;height:10px;color:var(--success)}
+.selected-day-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.75em;color:var(--muted-foreground);margin:12px 4px 0}
+.selected-day-caption button{padding:4px 8px;color:var(--accent-text);text-decoration:underline}
+.day-chapters{display:grid;gap:9px}
+.chapter-reading{display:flex;flex-direction:row;align-items:center;gap:16px;padding:15px 16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card);box-shadow:none}
+.chapter-reading [data-slot="checkbox"]{width:22px;height:22px}
+.chapter-reading label{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0;cursor:pointer}
+.chapter-reading label small{text-transform:uppercase;color:var(--muted-foreground);font-size:.75em}
+.chapter-reading label strong{font-size:1em}
+.chapter-reading .passage-link{font-size:.875em;flex-shrink:0;gap:2px;color:var(--primary)}
+.chapter-reading.is-complete{background:var(--accent);color:var(--accent-foreground)}
+.chapter-reading.is-complete label strong{color:var(--primary)}
+.chapter-reading [data-slot="checkbox"]{--ring:var(--primary)}
+.plan-save-status .section-kicker>span:first-child{display:none}
+.plan-save-status .section-kicker{margin:14px 0 0}
+.plan-save-status .save-status{font-size:.875em;text-align:left}
+@media(min-width:768px){.app-topbar{padding-inline:35px}.plan-page{gap:24px}.daily-verse{min-height:180px;padding:28px}.week-card{padding:24px}.week-calendar{gap:12px}.week-day{font-size:.875em;min-height:72px}.week-days{gap:8px}.day-chapters{grid-template-columns:minmax(0,1fr)}.chapter-reading{gap:10px;flex-wrap:wrap}.typeset-app .plan-content{padding-bottom:40px}}
+@media(min-width:1180px){.app-topbar{padding-inline:45px}}
+@media(max-width:370px){.app-topbar{padding:16px 14px}.week-card{padding:16px 7px 12px}.week-calendar{gap:3px}.week-days{gap:2px}.typeset-app .week-calendar>[data-slot="button"]{width:22px;min-width:22px;height:22px;min-height:22px}.chapter-reading{gap:10px;padding:14px 12px}.chapter-reading .passage-link{font-size:.75em}.week-day{font-size:.7em}}
+
+/* The supplied artwork includes its own rounded silhouette and landscape. */
+.daily-verse{
+  color:var(--card-foreground);
+  background:var(--card);
+  border:0;
+  border-radius:var(--radius-xl);
+  min-height:180px;
+  padding:26px 24px 42px;
+}
+.daily-verse::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/images/mobile-verse-of-the-day.png') center/100% 100% no-repeat;opacity:var(--artwork-opacity);border-radius:inherit}
+.daily-verse .verse-quote{color:var(--link);opacity:1}
+.typeset-app .daily-verse blockquote{max-width:75%}
+@media(min-width:768px){
+  .app{grid-template-columns:clamp(210px,21vw,300px) minmax(0,1fr)}
+  .app .sidebar{padding:48px 20px 24px}
+  .app .sidebar-wordmark,.app .sidebar>h2,.app .sidebar>.muted,.app .sidebar-note,.app .sidebar-footer{display:none}
+  .app .sidebar-compact-brand{display:block;margin:0 6px 40px}
+  .app .sidebar-compact-brand .brand{margin:0;color:var(--foreground);font-weight:600}
+  .app .sidebar-compact-brand img{width:100%;max-width:210px;height:auto}
+  .app .sidebar nav{gap:12px}
+  .app .sidebar nav :is(button,a){min-height:64px;padding:18px 20px;gap:18px}
+  .app .sidebar nav svg{width:28px;height:28px}
+  .app .app-topbar{justify-content:flex-end;padding-block:12px 4px;min-height:60px}
+  .app .app-topbar>.brand{display:none}
+  .daily-verse{min-height:210px;padding:26px 30px 50px}
+  .typeset-app .daily-verse blockquote{max-width:72%}
+  .plan-active .week-card{padding:24px 26px 18px;border-radius:var(--radius-xl)}
+  .plan-active .week-day{min-height:78px}
+  .plan-active .chapter-reading{padding:18px 26px;gap:24px;flex-wrap:nowrap;border-radius:var(--radius-xl)}
+  .plan-active .chapter-reading [data-slot="checkbox"]{width:28px;height:28px;flex-shrink:0}
+}
+@media(min-width:1180px){
+  .plan-active .daily-verse{min-height:230px;padding:30px 36px 60px}
+  .app .sidebar-compact-brand{margin-bottom:48px}
+}
+@media(min-width:768px){.daily-verse::before{background-image:url('/images/tablet-verse-of-the-day.png')}}
+.typeset-app .daily-verse{height:clamp(14em,22vw,18em)}
+.typeset-app .daily-verse .verse-text{font-size:1.25em;line-height:1.35;text-wrap:pretty}

@@ -1,0 +1,49 @@
+import {useEffect,useState} from 'react'
+import {Check,ChevronLeft,ChevronRight} from 'lucide-react'
+import {Card} from './ui/card'
+import {Button} from './ui/button'
+import {Checkbox} from './ui/checkbox'
+import {getPlan,planName,today,completedChapters,toggleChapter} from '../lib/plan'
+import {dateForDay,planDay,weekForDate} from '../lib/calendar'
+import {dailyVerse} from '../lib/daily-verse'
+import {DailyVerseCard} from './daily-verse-card'
+
+const formatDate = (date,options) => new Intl.DateTimeFormat('en-US',{...options,timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
+
+export function PlanPage({data,onChange,onRead,disabled}) {
+  const plan=getPlan(data.planYears)
+  const totalDays=plan.length
+  const clampDay=day=>Math.max(1,Math.min(totalDays,day))
+  const [selectedDay,setSelectedDay]=useState(()=>clampDay(planDay(today(),data.startDate)))
+  const [currentDate,setCurrentDate]=useState(today)
+  // Refresh the daily verse if a reader leaves the app open overnight.
+  useEffect(()=>{const timer=setInterval(()=>setCurrentDate(today()),60000);return()=>clearInterval(timer)},[])
+  useEffect(()=>setSelectedDay(clampDay(planDay(today(),data.startDate))),[data.startDate,totalDays])
+  const selectedDate=dateForDay(clampDay(selectedDay),data.startDate)
+  const week=weekForDate(selectedDate,data.startDate,totalDays)
+  const visibleDay=clampDay(selectedDay)
+  const readings=plan[visibleDay-1].readings
+  const read=completedChapters(data)
+  const verse=dailyVerse(currentDate)
+  return <section className="plan-page" aria-label="Reading plan">
+    <DailyVerseCard verse={verse}/>
+    <Card className="week-card">
+      <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">From Genesis to Revelation, one day at a time.</p></div></div>
+      <nav className="week-calendar" aria-label="Plan week calendar">
+        <Button variant="outline" size="icon" aria-label="Previous week" disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-7))}><ChevronLeft/></Button>
+        <div className="week-days">{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
+          <strong>{formatDate(entry.date,{weekday:'short'})}</strong><span>{formatDate(entry.date,{month:'short',day:'numeric'})}</span>{data.completed.includes(entry.day)&&<Check className="calendar-check" aria-hidden="true"/>}
+        </button>)}</div>
+        <Button variant="outline" size="icon" aria-label="Next week" disabled={week[6].date>=dateForDay(totalDays,data.startDate)} onClick={()=>setSelectedDay(clampDay(selectedDay+7))}><ChevronRight/></Button>
+      </nav>
+      <div className="selected-day-caption"><span>Day {visibleDay} of {totalDays} · {formatDate(selectedDate,{month:'long',day:'numeric',year:'numeric'})}</span><button onClick={()=>setSelectedDay(clampDay(planDay(currentDate,data.startDate)))}>Today</button></div>
+    </Card>
+    <section className="day-chapters" aria-label={`Readings for ${selectedDate}`} aria-live="polite">
+      {readings.map(reading=><Card className={`chapter-reading ${read.has(reading.id)?'is-complete':''}`} key={reading.id}>
+        <Checkbox id={`chapter-${reading.id}`} checked={read.has(reading.id)} disabled={disabled} onCheckedChange={()=>onChange(toggleChapter(data,reading.id))}/>
+        <label htmlFor={`chapter-${reading.id}`}><small>{reading.book}</small><strong>Chapter {reading.chapter}</strong></label>
+        <button className="passage-link" onClick={()=>onRead(reading)} aria-label={`Read ${reading.book} chapter ${reading.chapter}`}>Read passage <ChevronRight size={16}/></button>
+      </Card>)}
+    </section>
+  </section>
+}
