@@ -4,7 +4,7 @@ import {Card} from './ui/card'
 import {Button} from './ui/button'
 import {Checkbox} from './ui/checkbox'
 import {getPlan,planName,today,completedChapters,toggleChapter} from '../lib/plan'
-import {dateForDay,planDay,weekForDate} from '../lib/calendar'
+import {dateForDay,planDay,daysForDate} from '../lib/calendar'
 import {fetchDailyVerse,utcToday} from '../lib/daily-verse'
 import {DailyVerseCard} from './daily-verse-card'
 
@@ -16,6 +16,13 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   const clampDay=day=>Math.max(1,Math.min(totalDays,day))
   const [selectedDay,setSelectedDay]=useState(()=>clampDay(planDay(today(),data.startDate)))
   const [currentDate,setCurrentDate]=useState(today)
+  const [compactCalendar,setCompactCalendar]=useState(()=>window.matchMedia('(max-width: 400px)').matches)
+  useEffect(()=>{
+    const media=window.matchMedia('(max-width: 400px)')
+    const update=()=>setCompactCalendar(media.matches)
+    update();media.addEventListener('change',update)
+    return()=>media.removeEventListener('change',update)
+  },[])
   const [verseDate,setVerseDate]=useState(utcToday)
   const [verse,setVerse]=useState(null),[verseError,setVerseError]=useState(''),[verseRetry,setVerseRetry]=useState(0)
   // Refresh the daily verse if a reader leaves the app open overnight.
@@ -34,7 +41,8 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   },[verseDate,verseRetry])
   useEffect(()=>setSelectedDay(clampDay(planDay(today(),data.startDate))),[data.startDate,totalDays])
   const selectedDate=dateForDay(clampDay(selectedDay),data.startDate)
-  const week=weekForDate(selectedDate,data.startDate,totalDays)
+  const dayCount=compactCalendar?5:7
+  const week=daysForDate(selectedDate,data.startDate,totalDays,dayCount)
   const visibleDay=clampDay(selectedDay)
   const readings=plan[visibleDay-1].readings
   const read=completedChapters(data)
@@ -42,12 +50,12 @@ export function PlanPage({data,onChange,onRead,disabled}) {
     <DailyVerseCard verse={verse} error={verseError} onRetry={()=>setVerseRetry(value=>value+1)}/>
     <Card className="week-card">
       <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">{data.planType==='chronological'?'Chronological order · Approximate historical sequence.':'Canonical order · From Genesis to Revelation.'}</p></div></div>
-      <nav className="week-calendar" aria-label="Plan week calendar">
-        <Button variant="outline" size="icon" aria-label="Previous week" disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-7))}><ChevronLeft/></Button>
-        <div className="week-days">{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
+      <nav className="week-calendar" aria-label="Plan calendar">
+        <Button variant="outline" size="icon" aria-label={compactCalendar?'Previous five days':'Previous week'} disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-dayCount))}><ChevronLeft/></Button>
+        <div className="week-days" style={{gridTemplateColumns:`repeat(${dayCount},minmax(0,1fr))`}}>{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
           <strong>{formatDate(entry.date,{weekday:'short'})}</strong><span>{formatDate(entry.date,{month:'short',day:'numeric'})}</span>{data.completed.includes(entry.day)&&<Check className="calendar-check" aria-hidden="true"/>}
         </button>)}</div>
-        <Button variant="outline" size="icon" aria-label="Next week" disabled={week[6].date>=dateForDay(totalDays,data.startDate)} onClick={()=>setSelectedDay(clampDay(selectedDay+7))}><ChevronRight/></Button>
+        <Button variant="outline" size="icon" aria-label={compactCalendar?'Next five days':'Next week'} disabled={week[week.length-1].date>=dateForDay(totalDays,data.startDate)} onClick={()=>setSelectedDay(clampDay(selectedDay+dayCount))}><ChevronRight/></Button>
       </nav>
       <div className="selected-day-caption"><span>Day {visibleDay} of {totalDays} · {formatDate(selectedDate,{month:'long',day:'numeric',year:'numeric'})}</span><button onClick={()=>setSelectedDay(clampDay(planDay(currentDate,data.startDate)))}>Today</button></div>
     </Card>

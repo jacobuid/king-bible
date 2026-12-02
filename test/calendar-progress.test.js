@@ -1,7 +1,17 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {completedChapters,toggleChapter,validProgress,statistics,plan} from '../src/lib/plan.js'
-import {addDays,dateForDay,planDay,weekForDate} from '../src/lib/calendar.js'
+import {addDays,dateForDay,planDay,weekForDate,daysForDate} from '../src/lib/calendar.js'
+
+test('five-day calendar keeps every selected day visible, including plan boundaries',()=>{
+ for(let day=1;day<=365;day++){
+  const days=daysForDate(dateForDay(day,'2026-12-01'),'2026-12-01',365,5)
+  assert.equal(days.length,5)
+  assert.ok(days.some(entry=>entry.day===day))
+  assert.ok(days.every(entry=>entry.inPlan&&entry.day>=1&&entry.day<=365))
+ }
+ assert.deepEqual(daysForDate('2026-12-01','2026-12-01'),weekForDate('2026-12-01','2026-12-01'))
+})
 
 test('weekly calendar starts Monday and handles year boundaries',()=>{
  const week=weekForDate('2026-12-31','2026-12-31')
