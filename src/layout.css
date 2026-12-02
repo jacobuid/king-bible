@@ -3,6 +3,8 @@
 .settings-card,.chapter-card{gap:0}
 .progress-awards{margin-top:32px;text-align:center}
 .typeset-app .progress-awards>h2{margin:0 0 6px}
+.award-preview-toggle{margin-top:14px}
+.typeset-app .award-preview-note{margin-top:10px;font-size:.875em}
 .award-year{margin-top:24px;padding:20px 12px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card)}
 .typeset-app .award-year>h3{margin:0 0 12px}
 .award-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
