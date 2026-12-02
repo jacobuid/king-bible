@@ -1,6 +1,15 @@
 /* Card content uses horizontal layouts where the shadcn default is vertical. */
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
+.settings-panels{display:grid;gap:20px;margin-top:24px;align-items:start}
+.settings-section-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card)}
+.settings-section-tabs [role="tab"]{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px;border-radius:var(--radius-md);color:var(--muted-foreground);text-align:left}
+.settings-section-tabs [role="tab"] svg{flex-shrink:0}
+.settings-section-tabs [role="tab"]:hover{background:var(--accent);color:var(--accent-foreground)}
+.settings-section-tabs [role="tab"][data-state="active"]{background:var(--muted);color:var(--foreground);font-weight:600}
+.settings-panel-content{min-width:0}
+.settings-panel-content .settings-card{margin-top:0}
+@media(min-width:768px){.settings-panels{grid-template-columns:minmax(130px,.6fr) minmax(0,2fr)}.settings-section-tabs{flex-direction:column;position:sticky;top:20px}.settings-section-tabs [role="tab"]{width:100%}}
 .auth-screen{min-height:100dvh;display:grid;place-items:center;padding:24px}
 .auth-gate-card{width:min(100%,30em);padding:clamp(22px,5vw,40px);gap:20px;min-width:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 .auth-gate-card .brand{display:flex;align-items:center;gap:10px;color:var(--muted-foreground);margin-bottom:0}
