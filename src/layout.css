@@ -22,6 +22,9 @@
 .award-dialog>header p{color:var(--muted-foreground)}
 .award-dialog-body{padding:20px 24px;overflow-y:auto;overscroll-behavior:contain}
 .award-dialog-body p+p{margin-top:14px}
+.typeset-app .award-example-list{list-style:none;margin:16px 0;padding:0;display:grid;gap:12px}
+.award-example-list>li{display:flex;align-items:center;gap:16px;margin:0}
+.award-example-list img{display:block;width:64px;height:64px;object-fit:contain;flex-shrink:0}
 .award-dialog>footer{display:flex;justify-content:flex-end;border-top:1px solid var(--border)}
 .award-artwork>svg{width:70%;height:70%;color:var(--secondary)}
 .reading-award figcaption{display:flex;flex-direction:column;gap:3px;font-size:.875em}

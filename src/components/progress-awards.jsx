@@ -36,7 +36,7 @@ export function ProgressAwards({awards=[]}){
           <header><Dialog.Title>Reading awards</Dialog.Title><Dialog.Description>Celebrate completing the whole Bible.</Dialog.Description></header>
           <div className="award-dialog-body">
             <p>Check off every chapter in your selected plan to earn a badge.</p>
-            <ul><li>One-year plan: gold</li><li>Two-year plan: silver</li><li>Three-year plan: bronze</li></ul>
+            <ul className="award-example-list">{[1,2,3].map(duration=><li key={duration}><img src={`${base}images/awards/2026-${duration}-year.png`} width="64" height="64" alt={`${metals[duration]} ${duration}-year award example`}/><span>{duration}-year plan: {metals[duration].toLowerCase()}</span></li>)}</ul>
             <p>Your badge shows the completion year or year range. For example, a two-year badge earned in 2030 reads 2029–2030.</p>
             <p>Earned badges stay in your collection when you change plans. New badges are revealed as you earn them.</p>
           </div>
