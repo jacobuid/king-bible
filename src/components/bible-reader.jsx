@@ -20,7 +20,7 @@ export function BibleReader({reading,onNavigate}) {
   function go(next){if(!next)return;onNavigate(next);requestAnimationFrame(()=>chapterRef.current?.scrollIntoView({block:'start',behavior:'auto'}))}
   const previous=adjacentChapter(location,-1),next=adjacentChapter(location,1)
   return <section className="bible-reader" aria-label="Bible reader">
-    <div className="bible-heading"><BookOpen aria-hidden="true"/><div><h1>The Bible</h1><p className="muted">Choose a book and chapter. Read right here.</p></div></div>
+    <div className="bible-heading"><BookOpen aria-hidden="true"/><div><h1>The Bible</h1></div></div>
     <div className="bible-top-controls"><div className="field"><span>Translation</span><p className="bible-translation-name">King James Version (KJV)</p></div>
     <BookCombobox value={location.book} onSelect={book=>go({book,chapter:1})}/></div>
     <div className="bible-layout"><div className="bible-reading-panel" ref={chapterRef}>
