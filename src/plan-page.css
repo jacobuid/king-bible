@@ -88,7 +88,7 @@
 .chapter-reading label small{text-transform:uppercase;color:var(--muted-foreground);font-size:.75em}
 .chapter-reading label strong{font-size:1em}
 .chapter-reading .passage-link{font-size:.875em;flex-shrink:0;gap:2px;color:var(--primary)}
-.chapter-reading.is-complete{background:var(--card);color:var(--card-foreground)}
+.chapter-reading.is-complete{background:var(--card);color:var(--card-foreground);opacity:.6}
 .chapter-reading.is-complete label strong{color:var(--card-foreground)}
 .chapter-reading [data-slot="checkbox"]{--ring:var(--primary)}
 .plan-save-status .section-kicker>span:first-child{display:none}
