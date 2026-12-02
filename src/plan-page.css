@@ -101,13 +101,14 @@
 /* The supplied artwork includes its own rounded silhouette and landscape. */
 .daily-verse{
   color:var(--card-foreground);
-  background:var(--card);
+  background:transparent;
+  overflow:hidden;
   border:0;
   border-radius:var(--radius-xl);
   min-height:180px;
   padding:26px 24px 42px;
 }
-.daily-verse::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/images/mobile-verse-of-the-day.png') center/100% 100% no-repeat;opacity:var(--artwork-opacity);border-radius:inherit}
+.daily-verse::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/images/mobile-verse-of-the-day.png') right center/auto 100% no-repeat;opacity:var(--artwork-opacity);border-radius:inherit}
 .daily-verse .verse-quote{color:var(--link);opacity:1}
 .typeset-app .daily-verse blockquote{max-width:75%}
 @media(min-width:768px){
