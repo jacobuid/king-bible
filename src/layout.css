@@ -2,7 +2,7 @@
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
 .content>.year-card{margin-top:24px}
-.quick-stats>div>svg{width:32px;height:32px;min-width:32px;flex-shrink:0;color:var(--secondary)}
+.quick-stats>div>svg{box-sizing:content-box;width:32px;height:32px;min-width:32px;padding-inline:8px;flex-shrink:0;color:var(--secondary)}
 .content>.section-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;margin:28px 0 16px}
 .typeset-app .content>.section-title h2{margin:0}
 .content>.section-title>span{margin:0;color:var(--muted-foreground)}
