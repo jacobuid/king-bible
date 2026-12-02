@@ -5,8 +5,6 @@ const ids='gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est j
 export const bibleBooks=books.map(([name,chapters],index)=>({id:ids[index],name,chapters,testament:index<39?'Old Testament':'New Testament'}))
 export const translations=[
   {id:'eng_kjv',label:'King James Version (KJV)'},
-  {id:'eng_bsb',label:'Berean Standard Bible (BSB)'},
-  {id:'eng_webu',label:'World English Bible (WEB)'},
 ]
 const client=new FetchClient({remember_fetches:true})
 let catalog

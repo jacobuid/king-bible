@@ -8,9 +8,7 @@ import {bibleBooks,translations,fetchChapter,normalizeReading,adjacentChapter} f
 export function BibleReader({reading,onNavigate}) {
   const location=normalizeReading(reading)
   const book=bibleBooks.find(item=>item.name===location.book)
-  const [translation,setTranslation]=useState(()=>{
-    try{const stored=localStorage.getItem('king-bible:translation');return translations.some(item=>item.id===stored)?stored:'eng_kjv'}catch{return 'eng_kjv'}
-  })
+  const translation='eng_kjv'
   const [result,setResult]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[retry,setRetry]=useState(0)
   const chapterRef=useRef(null)
   useEffect(()=>{
@@ -23,7 +21,7 @@ export function BibleReader({reading,onNavigate}) {
   const previous=adjacentChapter(location,-1),next=adjacentChapter(location,1)
   return <section className="bible-reader" aria-label="Bible reader">
     <div className="bible-heading"><BookOpen aria-hidden="true"/><div><h1>The Bible</h1><p className="muted">Choose a book and chapter. Read right here.</p></div></div>
-    <div className="bible-top-controls"><label className="field" htmlFor="bible-translation">Translation<select id="bible-translation" value={translation} onChange={e=>{setTranslation(e.target.value);try{localStorage.setItem('king-bible:translation',e.target.value)}catch{}}}>{translations.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+    <div className="bible-top-controls"><div className="field"><span>Translation</span><p className="bible-translation-name">King James Version (KJV)</p></div>
     <BookCombobox value={location.book} onSelect={book=>go({book,chapter:1})}/></div>
     <div className="bible-layout"><div className="bible-reading-panel" ref={chapterRef}>
       <Card className="bible-chapter-picker"><div className="bible-selectors"><label className="field">Chapter<select value={location.chapter} onChange={e=>go({...location,chapter:Number(e.target.value)})}>{Array.from({length:book.chapters},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select></label></div><div className="chapter-number-grid" aria-label={`${book.name} chapters`}>{Array.from({length:book.chapters},(_,i)=><button key={i+1} aria-pressed={location.chapter===i+1} className={location.chapter===i+1?'selected-chapter':''} onClick={()=>go({...location,chapter:i+1})}>{i+1}</button>)}</div></Card>

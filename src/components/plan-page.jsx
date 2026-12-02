@@ -11,7 +11,7 @@ import {DailyVerseCard} from './daily-verse-card'
 const formatDate = (date,options) => new Intl.DateTimeFormat('en-US',{...options,timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
 
 export function PlanPage({data,onChange,onRead,disabled}) {
-  const plan=getPlan(data.planYears)
+  const plan=getPlan(data.planYears,data.planType)
   const totalDays=plan.length
   const clampDay=day=>Math.max(1,Math.min(totalDays,day))
   const [selectedDay,setSelectedDay]=useState(()=>clampDay(planDay(today(),data.startDate)))
@@ -28,7 +28,7 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   return <section className="plan-page" aria-label="Reading plan">
     <DailyVerseCard verse={verse}/>
     <Card className="week-card">
-      <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">From Genesis to Revelation, one day at a time.</p></div></div>
+      <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">{data.planType==='chronological'?'Chronological order · Approximate historical sequence.':'Canonical order · From Genesis to Revelation.'}</p></div></div>
       <nav className="week-calendar" aria-label="Plan week calendar">
         <Button variant="outline" size="icon" aria-label="Previous week" disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-7))}><ChevronLeft/></Button>
         <div className="week-days">{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>

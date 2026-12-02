@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {bibleBooks,normalizeReading,adjacentChapter,fetchChapter} from '../src/lib/bible.js'
+import {bibleBooks,translations,normalizeReading,adjacentChapter,fetchChapter} from '../src/lib/bible.js'
 import {getPlan} from '../src/lib/plan.js'
 
 test('reader maps every planned book and chapter to a unique fetch.bible book ID',()=>{
@@ -23,4 +23,6 @@ test('invalid locations are normalized and unknown translations fail before fetc
  assert.deepEqual(normalizeReading({book:'John',chapter:100}),{book:'John',chapter:21})
  assert.deepEqual(normalizeReading({book:'Unknown',chapter:-1}),{book:'Genesis',chapter:1})
  await assert.rejects(fetchChapter({book:'Genesis',chapter:1},'not-a-translation'),/unavailable/)
+ for(const other of ['eng_bsb','eng_webu'])await assert.rejects(fetchChapter({book:'Genesis',chapter:1},other),/unavailable/)
 })
+test('KJV is the only available translation',()=>assert.deepEqual(translations,[{id:'eng_kjv',label:'King James Version (KJV)'}]))
