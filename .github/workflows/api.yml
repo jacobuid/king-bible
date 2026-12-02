@@ -2,7 +2,7 @@ name: API
 on:
   push:
     branches: [main]
-    paths: ['api/**', 'src/lib/plan.js', 'package*.json', '.github/workflows/api.yml']
+    paths: ['api/**', 'src/lib/plan.js', 'scripts/verify-api.mjs', 'package*.json', '.github/workflows/api.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,4 +30,4 @@ jobs:
       - name: Verify readiness
         env:
           API_URL: ${{ vars.VITE_API_URL }}
-        run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors "$API_URL/api/health"
+        run: node scripts/verify-api.mjs
