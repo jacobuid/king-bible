@@ -9,7 +9,7 @@ const colors = [
   ['tertiary','Tertiary','Progress gradients and decorative accents'],
 ]
 
-export function AppearanceSettings({appearance,onChange}) {
+export function AppearanceSettings({appearance,onChange,children}) {
   return <Card className="settings-card appearance-settings">
     <h3><Palette size={21}/> Appearance</h3>
     <label className="field" htmlFor="theme-mode">Theme
@@ -17,6 +17,7 @@ export function AppearanceSettings({appearance,onChange}) {
         <option value="light">Light</option><option value="dark">Dark</option>
       </select>
     </label>
+    {children}
     <fieldset className="color-fields"><legend>App colors</legend>
       {colors.map(([key,label,description]) => <div className="color-field" key={key}>
         <label htmlFor={`color-${key}`}><strong>{label}</strong><small id={`color-${key}-help`}>{description}</small></label>
