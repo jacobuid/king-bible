@@ -78,7 +78,9 @@
 .week-day span{font-size:.875em;text-align:center}
 .week-day.selected{border-color:var(--primary);background:var(--muted);color:var(--foreground);box-shadow:inset 0 2px var(--primary)}
 .week-day:disabled{opacity:.35;cursor:default}
-.calendar-check{width:10px;height:10px;color:var(--success)}
+.calendar-completion{display:grid;place-items:center;width:16px;height:16px;flex-shrink:0;border:1.5px solid var(--muted-foreground);border-radius:50%;margin-top:2px}
+.calendar-completion.is-complete{border-color:var(--success);background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success)}
+.calendar-completion svg{width:12px;height:12px;stroke-width:3}
 .selected-day-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.75em;color:var(--muted-foreground);margin:12px 4px 0}
 .selected-day-caption button{padding:4px 8px;color:var(--accent-text);text-decoration:underline}
 .day-chapters{display:grid;gap:9px}

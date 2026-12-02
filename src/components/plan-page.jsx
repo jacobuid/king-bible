@@ -53,7 +53,7 @@ export function PlanPage({data,onChange,onRead,disabled}) {
       <nav className="week-calendar" aria-label="Plan calendar">
         <Button variant="outline" size="icon" aria-label={compactCalendar?'Previous five days':'Previous week'} disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-dayCount))}><ChevronLeft/></Button>
         <div className="week-days" style={{gridTemplateColumns:`repeat(${dayCount},minmax(0,1fr))`}}>{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
-          <strong>{formatDate(entry.date,{weekday:'short'})}</strong><span>{formatDate(entry.date,{month:'short',day:'numeric'})}</span>{data.completed.includes(entry.day)&&<Check className="calendar-check" aria-hidden="true"/>}
+          <strong>{formatDate(entry.date,{weekday:'short'})}</strong><span>{formatDate(entry.date,{month:'short',day:'numeric'})}</span><span className={`calendar-completion ${data.completed.includes(entry.day)?'is-complete':''}`} aria-hidden="true">{data.completed.includes(entry.day)&&<Check/>}</span>
         </button>)}</div>
         <Button variant="outline" size="icon" aria-label={compactCalendar?'Next five days':'Next week'} disabled={week[week.length-1].date>=dateForDay(totalDays,data.startDate)} onClick={()=>setSelectedDay(clampDay(selectedDay+dayCount))}><ChevronRight/></Button>
       </nav>
