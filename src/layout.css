@@ -1,11 +1,11 @@
 /* Card content uses horizontal layouts where the shadcn default is vertical. */
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
-.progress-awards{margin-top:32px;text-align:center}
+.progress-awards{margin-top:32px;padding:24px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);text-align:center}
 .typeset-app .progress-awards>h2{margin:0 0 6px}
 .award-preview-toggle{margin-top:14px}
 .typeset-app .award-preview-note{margin-top:10px;font-size:.875em}
-.award-year{margin-top:24px;padding:20px 12px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card)}
+.award-year{margin-top:24px;padding:0}
 .typeset-app .award-year>h3{margin:0 0 12px}
 .award-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .reading-award{margin:0;min-width:0}
