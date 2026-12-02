@@ -61,9 +61,8 @@ export function PlanPage({data,onChange,onRead,disabled}) {
     </Card>
     <section key={selectedDate} className="day-chapters" aria-label={`Readings for ${selectedDate}`} aria-live="polite">
       {readings.map(reading=><Card className={`chapter-reading ${read.has(reading.id)?'is-complete':''}`} key={reading.id}>
-        <Checkbox id={`chapter-${reading.id}`} checked={read.has(reading.id)} disabled={disabled} onCheckedChange={()=>onChange(toggleChapter(data,reading.id))}/>
-        <label htmlFor={`chapter-${reading.id}`}><small>{reading.book}</small><strong>Chapter {reading.chapter}</strong></label>
-        <button className="passage-link" onClick={()=>onRead(reading)} aria-label={`Read ${reading.book} chapter ${reading.chapter}`}>Read passage <ChevronRight size={16}/></button>
+        <Checkbox id={`chapter-${reading.id}`} aria-label={`Mark ${reading.book} chapter ${reading.chapter} complete`} checked={read.has(reading.id)} disabled={disabled} onCheckedChange={()=>onChange(toggleChapter(data,reading.id))}/>
+        <button className="chapter-reading-open" onClick={()=>onRead(reading)} aria-label={`Read ${reading.book} chapter ${reading.chapter}`}><span><small>{reading.book}</small><strong>Chapter {reading.chapter}</strong></span><ChevronRight aria-hidden="true"/></button>
       </Card>)}
     </section>
   </section>
