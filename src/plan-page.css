@@ -119,3 +119,5 @@
 @media(min-width:768px){.daily-verse::before{background-image:url('/images/tablet-verse-of-the-day.png')}}
 .typeset-app .daily-verse{height:clamp(14em,22vw,18em)}
 .typeset-app .daily-verse .verse-text{font-size:1.25em;line-height:1.35;text-wrap:pretty}
+@keyframes chapter-date-fade{0%,100%{opacity:1}50%{opacity:.65}}
+@media(prefers-reduced-motion:no-preference){.day-chapters{animation:chapter-date-fade .25s ease-in-out}}

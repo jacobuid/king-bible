@@ -38,7 +38,7 @@ export function PlanPage({data,onChange,onRead,disabled}) {
       </nav>
       <div className="selected-day-caption"><span>Day {visibleDay} of {totalDays} · {formatDate(selectedDate,{month:'long',day:'numeric',year:'numeric'})}</span><button onClick={()=>setSelectedDay(clampDay(planDay(currentDate,data.startDate)))}>Today</button></div>
     </Card>
-    <section className="day-chapters" aria-label={`Readings for ${selectedDate}`} aria-live="polite">
+    <section key={selectedDate} className="day-chapters" aria-label={`Readings for ${selectedDate}`} aria-live="polite">
       {readings.map(reading=><Card className={`chapter-reading ${read.has(reading.id)?'is-complete':''}`} key={reading.id}>
         <Checkbox id={`chapter-${reading.id}`} checked={read.has(reading.id)} disabled={disabled} onCheckedChange={()=>onChange(toggleChapter(data,reading.id))}/>
         <label htmlFor={`chapter-${reading.id}`}><small>{reading.book}</small><strong>Chapter {reading.chapter}</strong></label>
