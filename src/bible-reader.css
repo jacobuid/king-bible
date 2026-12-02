@@ -1,6 +1,13 @@
 .bible-reader{padding-bottom:30px}
 .bible-top-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:20px 0 24px}
 .bible-top-controls .field{margin:0;min-width:0}
+.typeset-app .passage-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;width:100%;padding:12px;white-space:normal;text-align:left}
+.passage-picker-trigger svg{flex-shrink:0;width:18px}
+.passage-picker-panel{z-index:40;width:340px;max-width:calc(100vw - 24px);padding:16px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--popover-shadow)}
+.passage-picker-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:36px}
+.passage-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:min(320px,calc(var(--radix-popover-content-available-height) - 100px));overflow-y:auto;overscroll-behavior:contain;padding:4px}
+.typeset-app .passage-book-grid button{height:auto;min-height:44px;white-space:normal;padding:8px;font-size:.875em}
+.passage-picker-panel .chapter-number-grid{max-height:min(320px,calc(var(--radix-popover-content-available-height) - 100px));overscroll-behavior:contain}
 .bible-top-controls select{width:100%;min-width:0}
 .typeset-app .bible-translation-name{margin:0;min-height:50px;padding:12px;border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--muted);color:var(--muted-foreground)}
 .typeset-app .book-combobox-trigger{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:50px;padding:12px;border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--card);color:var(--foreground);font-weight:400}

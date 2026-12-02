@@ -2,12 +2,11 @@ import {useEffect,useRef,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight} from 'lucide-react'
 import {Card} from './ui/card'
 import {Button} from './ui/button'
-import {BookCombobox} from './book-combobox'
-import {bibleBooks,translations,fetchChapter,normalizeReading,adjacentChapter} from '../lib/bible'
+import {PassagePicker} from './passage-picker'
+import {translations,fetchChapter,normalizeReading,adjacentChapter} from '../lib/bible'
 
 export function BibleReader({reading,onNavigate}) {
   const location=normalizeReading(reading)
-  const book=bibleBooks.find(item=>item.name===location.book)
   const translation='eng_kjv'
   const [result,setResult]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[retry,setRetry]=useState(0)
   const chapterRef=useRef(null)
@@ -22,9 +21,8 @@ export function BibleReader({reading,onNavigate}) {
   return <section className="bible-reader" aria-label="Bible reader">
     <div className="bible-heading"><BookOpen aria-hidden="true"/><div><h1>The Bible</h1></div></div>
     <div className="bible-top-controls"><div className="field"><span>Translation</span><p className="bible-translation-name">King James Version (KJV)</p></div>
-    <BookCombobox value={location.book} onSelect={book=>go({book,chapter:1})}/></div>
+    <PassagePicker reading={location} onSelect={go}/></div>
     <div className="bible-layout"><div className="bible-reading-panel" ref={chapterRef}>
-      <Card className="bible-chapter-picker"><p className="muted">Chapter</p><div className="chapter-number-grid" aria-label={`${book.name} chapters`}>{Array.from({length:book.chapters},(_,i)=><button key={i+1} aria-pressed={location.chapter===i+1} className={location.chapter===i+1?'selected-chapter':''} onClick={()=>go({...location,chapter:i+1})}>{i+1}</button>)}</div></Card>
       <Card className="scripture-card" aria-busy={loading}><div className="scripture-heading"><div><h2>{location.book} {location.chapter}</h2><p className="muted">{translations.find(item=>item.id===translation).label}</p></div></div>
         {loading&&<p role="status" className="muted">Loading chapter…</p>}
         {error&&<div role="alert"><p>{error}</p><Button variant="outline" onClick={()=>setRetry(value=>value+1)}>Try again</Button></div>}
