@@ -39,11 +39,12 @@
 .passage-panel{display:block;justify-self:stretch;width:100%;min-width:0;padding:0;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);transition:padding .3s ease}
 .passage-panel.is-open{padding:24px}
 .typeset-app .passage-panel-trigger{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;white-space:normal;text-align:center;border:0;box-shadow:none;background:transparent}
-.passage-panel-content{display:grid;grid-template-rows:0fr;opacity:0;min-width:0;visibility:hidden;transition:grid-template-rows .3s ease,opacity .3s ease,visibility .3s}
-.passage-panel.is-open .passage-panel-content{grid-template-rows:1fr;opacity:1;visibility:visible}
-.passage-panel-inner{min-height:0;overflow:hidden}
+.passage-panel-content{overflow:hidden;opacity:0;min-width:0;visibility:hidden;transition:height .3s ease,opacity .3s ease,visibility .3s}
+.passage-panel.is-open .passage-panel-content{opacity:1;visibility:visible}
+.passage-panel-inner{display:flow-root;min-height:0;opacity:1;transition:opacity .15s ease}
+.passage-panel-inner.is-switching{opacity:0;pointer-events:none}
 .passage-panel-heading{padding-top:12px}
-@media(prefers-reduced-motion:reduce){.passage-panel,.passage-panel-content{transition:none}}
+@media(prefers-reduced-motion:reduce){.passage-panel,.passage-panel-content,.passage-panel-inner{transition:none}}
 .passage-panel-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:36px}
 .passage-book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;max-height:280px;overflow-y:auto;overscroll-behavior:contain;padding:4px}
 .typeset-app .passage-book-grid button{height:auto;min-height:44px;white-space:normal;padding:8px;font-size:.875em}
