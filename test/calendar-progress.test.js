@@ -1,7 +1,15 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {completedChapters,toggleChapter,validProgress,statistics,plan} from '../src/lib/plan.js'
-import {addDays,dateForDay,planDay,weekForDate,daysForDate} from '../src/lib/calendar.js'
+import {addDays,dateForDay,planDay,weekForDate,daysForDate,planPace} from '../src/lib/calendar.js'
+
+test('plan pace compares completed days with the schedule and clamps plan boundaries',()=>{
+ assert.equal(planPace('2026-12-04','2026-12-01',365,4),'On track')
+ assert.equal(planPace('2026-12-04','2026-12-01',365,2),'2 days behind')
+ assert.equal(planPace('2026-12-04','2026-12-01',365,5),'1 day ahead')
+ assert.equal(planPace('2026-11-30','2026-12-01',365,0),'On track')
+ assert.equal(planPace('2028-01-01','2026-12-01',365,364),'1 day behind')
+})
 
 test('five-day calendar keeps every selected day visible, including plan boundaries',()=>{
  for(let day=1;day<=365;day++){

@@ -3,6 +3,11 @@ export const dateNumber = date => Date.parse(`${date}T00:00:00Z`)/dayMs
 export const addDays = (date,days) => new Date((dateNumber(date)+days)*dayMs).toISOString().slice(0,10)
 export const planDay = (date,startDate) => dateNumber(date)-dateNumber(startDate)+1
 export const dateForDay = (day,startDate) => addDays(startDate,day-1)
+export function planPace(date,startDate,totalDays,completedDays){
+  const expected=Math.max(0,Math.min(totalDays,planDay(date,startDate)))
+  const difference=completedDays-expected
+  return difference===0?'On track':`${Math.abs(difference)} ${Math.abs(difference)===1?'day':'days'} ${difference>0?'ahead':'behind'}`
+}
 export function daysForDate(date,startDate,totalDays=365,count=7){
   if(count===7)return weekForDate(date,startDate,totalDays)
   const selected=Math.max(1,Math.min(totalDays,planDay(date,startDate)))
