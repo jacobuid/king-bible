@@ -91,7 +91,7 @@
 .chapter-reading-open>span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .chapter-reading-open small{text-transform:uppercase;color:var(--muted-foreground);font-size:.75em}
 .chapter-reading-open strong{font-size:1em}
-.chapter-reading-open>svg{width:22px;height:22px;flex-shrink:0;color:var(--primary)}
+.chapter-reading-open>svg{width:28px;height:28px;stroke-width:3;flex-shrink:0;color:var(--primary)}
 .chapter-reading .passage-link{font-size:.875em;flex-shrink:0;gap:2px;color:var(--primary)}
 .chapter-reading.is-complete{background:var(--card);color:var(--card-foreground);opacity:.6}
 .chapter-reading.is-complete label strong{color:var(--card-foreground)}
