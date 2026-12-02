@@ -54,7 +54,7 @@
     --accent-text:color-mix(in srgb,var(--primary) 35%,var(--color-stone-50));
     background:var(--background);
     color:var(--foreground);
-    border-right-color:var(--border);
+    border-right:0;
   }
   .typeset-app .sidebar nav :is(button,a){color:var(--foreground)}
   .typeset-app .sidebar nav :is(button,a).active{background:var(--color-stone-700);color:var(--color-stone-50)}
