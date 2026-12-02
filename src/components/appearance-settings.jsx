@@ -11,7 +11,7 @@ const colors = [
 
 export function AppearanceSettings({appearance,onChange,children}) {
   return <Card className="settings-card appearance-settings">
-    <h3><Palette size={21}/> Appearance</h3>
+    <h3><Palette size={21}/> App Appearance</h3>
     <label className="field" htmlFor="theme-mode">Theme
       <select id="theme-mode" value={appearance.mode} onChange={e => onChange({mode:e.target.value})}>
         <option value="light">Light</option><option value="dark">Dark</option>
