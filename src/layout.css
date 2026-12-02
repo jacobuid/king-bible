@@ -3,6 +3,9 @@
 .settings-card,.chapter-card{gap:0}
 .content>.year-card{margin-top:24px}
 .quick-stats>div>svg{width:32px;height:32px;min-width:32px;flex-shrink:0;color:var(--secondary)}
+.content>.section-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;margin:28px 0 16px}
+.typeset-app .content>.section-title h2{margin:0}
+.content>.section-title>span{margin:0;color:var(--muted-foreground)}
 .page-footer>svg{width:24px;height:24px;flex-shrink:0;color:var(--secondary)}
 .settings-card .field:has(+ :is(#plan-type-help,#plan-length-help)){margin-bottom:6px}
 .settings-card>:is(#plan-type-help,#plan-length-help){margin-top:0}
