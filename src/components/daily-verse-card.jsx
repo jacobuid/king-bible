@@ -44,6 +44,6 @@ export function DailyVerseCard({verse,error,onRetry}) {
 
   return <Card ref={cardRef} className="daily-verse" aria-label="Verse of the day">
     <span className="verse-quote" aria-hidden="true">“</span>
-    {verse?<blockquote><p ref={textRef} className="verse-text">{verse.text}</p><cite>{verse.reference} <span>· KJV</span><span className="daily-verse-credit">{verse.copyright} <a href="https://api.midvash.com" target="_blank" rel="noreferrer">Midvash</a></span></cite></blockquote>:error?<div role="alert"><p>{error}</p><Button variant="outline" onClick={onRetry}>Try again</Button></div>:<p role="status" className="muted">Loading today’s verse…</p>}
+    {verse?<blockquote><p ref={textRef} className="verse-text">{verse.text}</p><cite>{verse.reference} <span>· KJV</span></cite></blockquote>:error?<div role="alert"><p>{error}</p><Button variant="outline" onClick={onRetry}>Try again</Button></div>:<p role="status" className="muted">Loading today’s verse…</p>}
   </Card>
 }

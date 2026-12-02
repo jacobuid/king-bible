@@ -36,7 +36,8 @@
 .bible-chapter-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:767px){.bible-reader{padding-bottom:100px}}
 
-.passage-panel{display:block;justify-self:stretch;width:100%;min-width:0;padding:24px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground)}
+.passage-panel{display:block;justify-self:stretch;width:100%;min-width:0;padding:0;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);transition:padding .3s ease}
+.passage-panel.is-open{padding:24px}
 .typeset-app .passage-panel-trigger{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;white-space:normal;text-align:center;border:0;box-shadow:none;background:transparent}
 .passage-panel-content{display:grid;grid-template-rows:0fr;opacity:0;min-width:0;visibility:hidden;transition:grid-template-rows .3s ease,opacity .3s ease,visibility .3s}
 .passage-panel.is-open .passage-panel-content{grid-template-rows:1fr;opacity:1;visibility:visible}

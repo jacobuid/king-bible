@@ -138,4 +138,3 @@
 .typeset-app .daily-verse .verse-text{font-size:1.25em;line-height:1.35;text-wrap:pretty}
 @keyframes chapter-date-fade{0%,100%{opacity:1}50%{opacity:.65}}
 @media(prefers-reduced-motion:no-preference){.day-chapters{animation:chapter-date-fade .5s ease-in-out}}
-.daily-verse-credit{display:block;margin-top:.35em;font-size:.85em;white-space:pre-line}
