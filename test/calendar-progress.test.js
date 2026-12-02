@@ -2,7 +2,6 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {completedChapters,toggleChapter,validProgress,statistics,plan} from '../src/lib/plan.js'
 import {addDays,dateForDay,planDay,weekForDate} from '../src/lib/calendar.js'
-import {dailyVerse} from '../src/lib/daily-verse.js'
 
 test('weekly calendar starts Monday and handles year boundaries',()=>{
  const week=weekForDate('2026-12-31','2026-12-31')
@@ -45,8 +44,4 @@ test('chapter state rejects invalid IDs and full-year payload fits the API limit
  const all={...base,completed:plan.map(d=>d.day),chapters}
  assert.ok(JSON.stringify(all).length<16000)
  assert.deepEqual(statistics(all.completed,chapters),{total:100,old:100,new:100})
-})
-test('verse of the day is stable for a date and rotates the next day',()=>{
- assert.deepEqual(dailyVerse('2026-12-01'),dailyVerse('2026-12-01'))
- assert.notDeepEqual(dailyVerse('2026-12-01'),dailyVerse('2026-12-02'))
 })

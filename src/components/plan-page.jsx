@@ -5,7 +5,7 @@ import {Button} from './ui/button'
 import {Checkbox} from './ui/checkbox'
 import {getPlan,planName,today,completedChapters,toggleChapter} from '../lib/plan'
 import {dateForDay,planDay,weekForDate} from '../lib/calendar'
-import {dailyVerse} from '../lib/daily-verse'
+import {fetchDailyVerse,utcToday} from '../lib/daily-verse'
 import {DailyVerseCard} from './daily-verse-card'
 
 const formatDate = (date,options) => new Intl.DateTimeFormat('en-US',{...options,timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
@@ -16,17 +16,30 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   const clampDay=day=>Math.max(1,Math.min(totalDays,day))
   const [selectedDay,setSelectedDay]=useState(()=>clampDay(planDay(today(),data.startDate)))
   const [currentDate,setCurrentDate]=useState(today)
+  const [verseDate,setVerseDate]=useState(utcToday)
+  const [verse,setVerse]=useState(null),[verseError,setVerseError]=useState(''),[verseRetry,setVerseRetry]=useState(0)
   // Refresh the daily verse if a reader leaves the app open overnight.
-  useEffect(()=>{const timer=setInterval(()=>setCurrentDate(today()),60000);return()=>clearInterval(timer)},[])
+  useEffect(()=>{
+    const update=()=>{setCurrentDate(today());setVerseDate(utcToday())}
+    const online=()=>{update();setVerseRetry(value=>value+1)}
+    const timer=setInterval(update,60000)
+    window.addEventListener('focus',update);window.addEventListener('online',online)
+    return()=>{clearInterval(timer);window.removeEventListener('focus',update);window.removeEventListener('online',online)}
+  },[])
+  useEffect(()=>{
+    let active=true
+    setVerse(null);setVerseError('')
+    fetchDailyVerse(verseDate).then(value=>{if(active)setVerse(value)}).catch(()=>{if(active)setVerseError('Unable to load today’s verse. Check your connection and try again.')})
+    return()=>{active=false}
+  },[verseDate,verseRetry])
   useEffect(()=>setSelectedDay(clampDay(planDay(today(),data.startDate))),[data.startDate,totalDays])
   const selectedDate=dateForDay(clampDay(selectedDay),data.startDate)
   const week=weekForDate(selectedDate,data.startDate,totalDays)
   const visibleDay=clampDay(selectedDay)
   const readings=plan[visibleDay-1].readings
   const read=completedChapters(data)
-  const verse=dailyVerse(currentDate)
   return <section className="plan-page" aria-label="Reading plan">
-    <DailyVerseCard verse={verse}/>
+    <DailyVerseCard verse={verse} error={verseError} onRetry={()=>setVerseRetry(value=>value+1)}/>
     <Card className="week-card">
       <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">{data.planType==='chronological'?'Chronological order · Approximate historical sequence.':'Canonical order · From Genesis to Revelation.'}</p></div></div>
       <nav className="week-calendar" aria-label="Plan week calendar">

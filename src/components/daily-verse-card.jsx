@@ -1,11 +1,13 @@
 import {useLayoutEffect,useRef} from 'react'
 import {Card} from './ui/card'
+import {Button} from './ui/button'
 
-export function DailyVerseCard({verse}) {
+export function DailyVerseCard({verse,error,onRetry}) {
   const cardRef=useRef(null)
   const textRef=useRef(null)
 
   useLayoutEffect(()=>{
+    if(!verse){if(cardRef.current)cardRef.current.style.minHeight='';return}
     const card=cardRef.current, text=textRef.current
     let frame=0,active=true
     function fit(){
@@ -38,10 +40,10 @@ export function DailyVerseCard({verse}) {
     window.addEventListener('resize',schedule)
     document.fonts?.ready.then(()=>{if(active)schedule()})
     return()=>{active=false;cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',schedule)}
-  },[verse.text,verse.reference])
+  },[verse?.text,verse?.reference])
 
   return <Card ref={cardRef} className="daily-verse" aria-label="Verse of the day">
     <span className="verse-quote" aria-hidden="true">“</span>
-    <blockquote><p ref={textRef} className="verse-text">{verse.text}</p><cite>{verse.reference} <span>· KJV</span></cite></blockquote>
+    {verse?<blockquote><p ref={textRef} className="verse-text">{verse.text}</p><cite>{verse.reference} <span>· KJV</span><span className="daily-verse-credit">{verse.copyright} <a href="https://api.midvash.com" target="_blank" rel="noreferrer">Midvash</a></span></cite></blockquote>:error?<div role="alert"><p>{error}</p><Button variant="outline" onClick={onRetry}>Try again</Button></div>:<p role="status" className="muted">Loading today’s verse…</p>}
   </Card>
 }
