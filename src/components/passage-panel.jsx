@@ -3,6 +3,7 @@ import {ArrowLeft} from 'lucide-react'
 import {Button} from './ui/button'
 import {Card} from './ui/card'
 import {bibleBooks} from '../lib/bible'
+import {focusPassageSelection} from '../lib/passage-focus'
 
 export function PassagePanel({reading,onSelect}){
   const id=useId(),triggerRef=useRef(null),innerRef=useRef(null),switchTimer=useRef(null)
@@ -17,6 +18,9 @@ export function PassagePanel({reading,onSelect}){
     return()=>observer.disconnect()
   },[])
   useEffect(()=>()=>clearTimeout(switchTimer.current),[])
+  useLayoutEffect(()=>{
+    if(open)focusPassageSelection(innerRef.current?.querySelector('[role="group"]'))
+  },[open,book,reading.book,reading.chapter])
   function changeOpen(value){clearTimeout(switchTimer.current);setSwitching(false);if(value)setBook(null);setOpen(value)}
   function changeBook(value){
     clearTimeout(switchTimer.current)
@@ -28,7 +32,7 @@ export function PassagePanel({reading,onSelect}){
       <Button ref={triggerRef} variant="ghost" className="passage-panel-trigger" aria-expanded={open} aria-controls={id} onClick={()=>changeOpen(!open)}>{reading.book} {reading.chapter}</Button>
       <div id={id} className="passage-panel-content" style={{height:open?height:0}} aria-hidden={!open} inert={!open}><div ref={innerRef} className={`passage-panel-inner ${switching?'is-switching':''}`}>
         <div className="passage-panel-heading">{book?<><Button variant="ghost" size="icon" aria-label="Back to books" onClick={()=>changeBook(null)}><ArrowLeft/></Button><strong>{book.name}</strong></>:<strong>Books</strong>}</div>
-        {book?<div key={book.id} className="chapter-number-grid" role="group" aria-label={`${book.name} chapters`}>{Array.from({length:book.chapters},(_,i)=><button type="button" key={i+1} aria-label={`${book.name} ${i+1}`} aria-pressed={reading.book===book.name&&reading.chapter===i+1} className={reading.book===book.name&&reading.chapter===i+1?'selected-chapter':''} onClick={()=>{onSelect({book:book.name,chapter:i+1});changeOpen(false);triggerRef.current?.focus()}}>{i+1}</button>)}</div>:<div className="passage-book-grid" role="group" aria-label="Books of the Bible">{bibleBooks.map(item=><Button key={item.id} variant="secondary" onClick={()=>changeBook(item)}>{item.name}</Button>)}</div>}
+        {book?<div key={book.id} className="chapter-number-grid" role="group" aria-label={`${book.name} chapters`}>{Array.from({length:book.chapters},(_,i)=><button type="button" key={i+1} aria-label={`${book.name} ${i+1}`} aria-pressed={reading.book===book.name&&reading.chapter===i+1} className={reading.book===book.name&&reading.chapter===i+1?'selected-chapter':''} onClick={()=>{onSelect({book:book.name,chapter:i+1});changeOpen(false);triggerRef.current?.focus()}}>{i+1}</button>)}</div>:<div className="passage-book-grid" role="group" aria-label="Books of the Bible">{bibleBooks.map(item=><Button key={item.id} variant="secondary" aria-pressed={reading.book===item.name} onClick={()=>changeBook(item)}>{item.name}</Button>)}</div>}
       </div></div>
   </Card>
 }
