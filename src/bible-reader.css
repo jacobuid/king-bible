@@ -66,5 +66,6 @@
 @media(prefers-reduced-motion:reduce){.passage-panel,.passage-panel-content,.passage-panel-inner{transition:none}}
 .passage-panel-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:36px}
 .passage-book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;max-height:280px;overflow-y:auto;overscroll-behavior:contain;padding:4px}
-.typeset-app .passage-book-grid button{height:auto;min-height:44px;white-space:normal;padding:8px;font-size:.875em;background:var(--muted);color:var(--foreground)}
+.typeset-app .passage-book-grid button{height:auto;min-height:44px;min-width:0;overflow:hidden;white-space:nowrap;padding:8px;font-size:.875em;background:var(--muted);color:var(--foreground)}
+.passage-book-grid button>span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
 .typeset-app .passage-book-grid button[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground)}
