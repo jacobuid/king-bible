@@ -16,6 +16,7 @@ import {AppearanceSettings} from './components/appearance-settings'
 import {SettingsPanels} from './components/settings-panels'
 import {planPace} from './lib/calendar'
 import {loadCloudProgress} from './lib/progress-sync'
+import {useBottomNavHeight} from './lib/use-bottom-nav-height'
 import {TextSizeControl} from './components/text-size-control'
 import {PlanPage} from './components/plan-page'
 import {BibleReader} from './components/bible-reader'
@@ -34,6 +35,8 @@ export default function App(){
  </div>
 }
 function SignedInApp({auth,textSize,setTextSize,appearance,setAppearance}){
+ const bottomNavRef=useRef(null)
+ useBottomNavHeight(bottomNavRef)
  const url=useLocation(),navigate=useNavigate()
  const route=resolveRoute(url.pathname),tab=route?.tab||'NotFound'
  const lastReading=useRef({book:'Genesis',chapter:1})
@@ -45,7 +48,7 @@ function SignedInApp({auth,textSize,setTextSize,appearance,setAppearance}){
  const menuPath=name=>name==='Bible'?chapterPath(reading):pagePaths[name]
  const key=`king-bible:v1:${auth.user.id}`
  // Remount account-bound state so one user's draft never appears in another account.
- return <div className={`app ${tab==='Plan'?'plan-active':''}`}><aside className="sidebar"><div className="sidebar-wordmark"><Brand/></div><div className="sidebar-compact-brand"><Brand compact/></div><h2>Bible Reading<br/>Checklist</h2><p className="muted">Your daily walk in the Word.</p><nav aria-label="Main navigation">{navigation.map(([name,Icon])=><Link key={name} to={menuPath(name)} className={tab===name?'active':''} aria-current={tab===name?'page':undefined}><Icon/><span>{name}</span></Link>)}</nav><div className="sidebar-note"><Sun/><p>A little time in the Word.<br/><strong>A little closer, every day.</strong></p></div><div className="sidebar-footer"><small>YOUR DAILY WALK, SIMPLIFIED</small></div></aside><main><header className="app-topbar"><Brand compact/><ProfileMenu className="header-profile" triggerClassName="header-profile-trigger" menuClassName="header-profile-menu" dialogClassName="profile-account-modal" accountClassName="profile-account-content"/></header><Workspace key={key} storageKey={key} auth={auth} tab={tab} setTab={setTab} reading={reading} onRead={openReading} textSize={textSize} setTextSize={setTextSize} appearance={appearance} setAppearance={setAppearance}/>{tab!=='Plan'&&<footer className="page-footer"><BookOpen size={15}/><span>One day at a time. Every chapter matters.</span></footer>}</main><nav className="bottom-nav" aria-label="Mobile navigation">{navigation.map(([name,Icon])=><Link key={name} to={menuPath(name)} className={tab===name?'active':''} aria-current={tab===name?'page':undefined}><Icon/><span>{name}</span></Link>)}</nav></div>
+ return <div className={`app ${tab==='Plan'?'plan-active':''}`}><aside className="sidebar"><div className="sidebar-wordmark"><Brand/></div><div className="sidebar-compact-brand"><Brand compact/></div><h2>Bible Reading<br/>Checklist</h2><p className="muted">Your daily walk in the Word.</p><nav aria-label="Main navigation">{navigation.map(([name,Icon])=><Link key={name} to={menuPath(name)} className={tab===name?'active':''} aria-current={tab===name?'page':undefined}><Icon/><span>{name}</span></Link>)}</nav><div className="sidebar-note"><Sun/><p>A little time in the Word.<br/><strong>A little closer, every day.</strong></p></div><div className="sidebar-footer"><small>YOUR DAILY WALK, SIMPLIFIED</small></div></aside><main><header className="app-topbar"><Brand compact/><ProfileMenu className="header-profile" triggerClassName="header-profile-trigger" menuClassName="header-profile-menu" dialogClassName="profile-account-modal" accountClassName="profile-account-content"/></header><Workspace key={key} storageKey={key} auth={auth} tab={tab} setTab={setTab} reading={reading} onRead={openReading} textSize={textSize} setTextSize={setTextSize} appearance={appearance} setAppearance={setAppearance}/>{tab!=='Plan'&&<footer className="page-footer"><BookOpen size={15}/><span>One day at a time. Every chapter matters.</span></footer>}</main><nav ref={bottomNavRef} className="bottom-nav" aria-label="Mobile navigation">{navigation.map(([name,Icon])=><Link key={name} to={menuPath(name)} className={tab===name?'active':''} aria-current={tab===name?'page':undefined}><Icon/><span>{name}</span></Link>)}</nav></div>
 }
 function Workspace({storageKey,auth,tab,setTab,reading,onRead,textSize,setTextSize,appearance,setAppearance}){
  const [data,setData]=useState(()=>load(storageKey));const [message,setMessage]=useState('Saved on this device');const [ready,setReady]=useState(false);const [cloudReady,setCloudReady]=useState(false);const [dirty,setDirty]=useState(false);const [reload,setReload]=useState(0);const [saveAttempt,setSaveAttempt]=useState(0);const [storageError,setStorageError]=useState(false);const queue=useRef(Promise.resolve())

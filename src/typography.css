@@ -45,7 +45,7 @@
 .typeset-app .bottom-nav :is(button,a) { min-width: 0; }
 .typeset-app .bottom-nav span { font-size: .875em; }
 .typeset-app [data-slot="button"] { height: auto; min-height: 2.5em; white-space: normal; }
-.typeset-app .page-footer { padding-bottom: max(110px, 7em); }
+.typeset-app .page-footer { padding-bottom: calc(var(--mobile-nav-height, 8em) + 32px); }
 @media(max-width:600px) {
   .typeset-app .year-card { flex-direction: column; text-align: center; }
   .typeset-app .year-copy { width: 100%; }

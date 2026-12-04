@@ -25,7 +25,7 @@
 .typeset-app .profile-account-content{grid-row:2;grid-column:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px 24px}
 .typeset-app .profile-account-modal::after{content:'';grid-row:3;grid-column:1;min-height:76px;border-top:1px solid var(--border);background:var(--card);pointer-events:none}
 .typeset-app .profile-account-modal>.king-auth-account-close{grid-row:3;grid-column:1;justify-self:end;align-self:center;z-index:1;float:none;margin:16px 24px;padding:10px 24px;min-height:44px;border:0;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground)}
-.typeset-app .plan-content{margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.typeset-app .plan-content{margin:0 auto;padding-bottom:calc(var(--mobile-nav-height, 8em) + 32px)}
 .plan-page{display:grid;gap:20px}
 .sidebar-compact-brand{display:none}
 .app:not(.plan-active) .content{margin-top:0}
@@ -36,8 +36,11 @@
     background:var(--color-stone-900);
     color:var(--color-stone-50);
     border-top-color:var(--color-stone-700);
+    padding-inline:4px;
+    gap:0;
   }
-  .typeset-app .bottom-nav :is(button,a){color:var(--color-stone-300)}
+  .typeset-app .bottom-nav :is(button,a){color:var(--color-stone-300);padding-inline:2px}
+  .typeset-app .bottom-nav span{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:min(.875em,5vw)}
   .typeset-app .bottom-nav :is(button,a).active{background:var(--color-stone-700);color:var(--color-stone-50)}
 }
 @media(min-width:768px){
