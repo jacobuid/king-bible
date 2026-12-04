@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {loadCloudProgress} from '../src/lib/progress-sync.js'
+import {loadCloudProgress,cloudSyncErrorMessage} from '../src/lib/progress-sync.js'
 
 test('cloud loading reads authenticated valid progress and permits an empty account',async()=>{
  const data={completed:[1],startDate:'2026-12-01'}
@@ -25,4 +25,12 @@ test('a stalled network request is aborted and offline responses reject promptly
  for(const request of [async()=>{throw Error('Offline')},async()=>new Response('',{status:401}),async()=>Response.json({completed:'bad'})]){
   await assert.rejects(loadCloudProgress('https://example.test',async()=>'token',{request}))
  }
+})
+
+test('authentication failures retain their status for an actionable error popup',async()=>{
+ await assert.rejects(loadCloudProgress('https://example.test',async()=>'token',{request:async()=>new Response('',{status:401})}),error=>{
+  assert.equal(error.status,401)
+  assert.match(cloudSyncErrorMessage(error),/King Auth credentials were rejected/)
+  return true
+ })
 })

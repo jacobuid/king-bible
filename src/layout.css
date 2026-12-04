@@ -3,6 +3,11 @@
 .settings-card,.chapter-card{gap:0}
 .settings-sync-error{display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--muted)}
 .settings-sync-error>button{justify-self:start}
+.cloud-sync-alert{border:2px solid var(--error)}
+.typeset-app .cloud-sync-alert>header h2{display:flex;align-items:center;gap:10px;color:var(--error)}
+.cloud-sync-alert>header svg{width:26px;height:26px;flex-shrink:0}
+.cloud-sync-alert>header{background:color-mix(in srgb,var(--error) 10%,var(--card));border-bottom-color:color-mix(in srgb,var(--error) 35%,var(--border))}
+.cloud-sync-alert>footer{gap:12px;flex-wrap:wrap}
 .progress-awards{margin-top:32px;padding:24px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);text-align:center}
 .typeset-app .progress-awards>h2{margin:0 0 6px}
 .award-preview-toggle{margin-top:14px}

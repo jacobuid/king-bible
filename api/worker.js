@@ -11,7 +11,7 @@ export default {async fetch(request,env){
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
  if(new URL(request.url).pathname!=='/api/progress')return reply({error:'Not found'},404)
  try{
- const session=await createKingAuthVerifier({origin,allowLocalhost:origin==='http://localhost:5173'}).getSession(request)
+ const session=await createKingAuthVerifier({origin,verification:'access-pass',allowLocalhost:origin==='http://localhost:5173'}).getSession(request)
  if(!session?.user?.id||!session.user.emailVerified)return reply({error:'Sign in with a verified King account.'},401)
  const id=session.user.id
  if(request.method==='GET'){const row=await env.DB.prepare('SELECT data FROM bible_progress WHERE user_id = ?').bind(id).first();return reply(row?JSON.parse(row.data):null)}
