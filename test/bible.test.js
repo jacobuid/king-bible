@@ -2,8 +2,9 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {bibleBooks,translations,normalizeReading,adjacentChapter,fetchChapter} from '../src/lib/bible.js'
 import {getPlan} from '../src/lib/plan.js'
+import {readFile} from 'node:fs/promises'
 
-test('reader maps every planned book and chapter to a unique fetch.bible book ID',()=>{
+test('reader maps every planned book and chapter to a unique static book ID',()=>{
  assert.equal(bibleBooks.length,66)
  assert.equal(new Set(bibleBooks.map(book=>book.id)).size,66)
  for(const day of getPlan())for(const chapter of day.readings){
@@ -26,3 +27,33 @@ test('invalid locations are normalized and unknown translations fail before fetc
  for(const other of ['eng_bsb','eng_webu'])await assert.rejects(fetchChapter({book:'Genesis',chapter:1},other),/unavailable/)
 })
 test('KJV is the only available translation',()=>assert.deepEqual(translations,[{id:'eng_kjv',label:'King James Version (KJV)'}]))
+
+test('static KJV dataset covers all 66 books, 1189 chapters and 31102 verses',async()=>{
+ let chapters=0,verses=0
+ for(const book of bibleBooks){
+  const data=JSON.parse(await readFile(`public/bible/kjv/${book.id}.json`,'utf8'))
+  assert.equal(data.book,book.name);assert.equal(data.chapters.length,book.chapters)
+  for(const chapter of data.chapters){chapters++;verses+=chapter.length;assert.ok(chapter.every(text=>typeof text==='string'&&text.trim()))}
+ }
+ assert.equal(chapters,1189);assert.equal(verses,31102)
+})
+test('reader loads local static chapters and reuses books across chapter navigation',async()=>{
+ let calls=0
+ const request=async url=>{calls++;assert.ok(url.startsWith('/bible/kjv/'));return Response.json(JSON.parse(await readFile(`public${url}`,'utf8')))}
+ const first=await fetchChapter({book:'Genesis',chapter:1},'eng_kjv',{request})
+ assert.deepEqual(first.verses[0],{number:1,text:'In the beginning God created the heaven and the earth.'})
+ assert.equal(first.verses.length,31)
+ await fetchChapter({book:'Genesis',chapter:2},'eng_kjv',{request})
+ assert.equal(calls,1)
+ assert.equal(first.attributionUrl,'https://github.com/thiagobodruk/bible')
+})
+test('failed or malformed book loads can be retried',async()=>{
+ for(const broken of [()=>new Response('',{status:503}),()=>Response.json({book:'Wrong',chapters:[]})]){
+  let fail=true
+  const request=async url=>fail?broken():Response.json(JSON.parse(await readFile(`public${url}`,'utf8')))
+  await assert.rejects(fetchChapter({book:'John',chapter:3},'eng_kjv',{request}))
+  fail=false
+  const chapter=await fetchChapter({book:'John',chapter:3},'eng_kjv',{request})
+  assert.match(chapter.verses[15].text,/For God so loved the world/)
+ }
+})

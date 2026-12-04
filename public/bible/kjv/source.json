@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/thiagobodruk/bible",
+  "commit": "4c8b8a4a7bd75fee381e1b55523b152191d6a1a5",
+  "file": "json/en_kjv.json",
+  "sha256": "f627b3c24a617013a4514ab24b6dd1bb305b09af237994c018f74cb9c7e71f41",
+  "translation": "King James Version (KJV)",
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102
+}
