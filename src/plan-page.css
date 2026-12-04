@@ -74,7 +74,9 @@
 .typeset-app .week-heading p{margin-top:4px;font-size:.875em}
 .week-calendar{display:flex;align-items:center;gap:5px}
 .typeset-app .week-calendar>[data-slot="button"]{width:28px;min-width:28px;height:28px;min-height:28px;aspect-ratio:1;padding:0;border:0;border-radius:var(--radius-full);box-shadow:none;flex-shrink:0;background:var(--secondary);color:var(--secondary-foreground)}
-.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1;min-width:0}
+.week-track{display:flex;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:var(--radius-sm)}
+.week-track::-webkit-scrollbar{display:none}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .typeset-app .week-calendar>[data-slot="button"] svg{width:22px;height:22px;stroke-width:3}
 .week-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:8px 2px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--background);color:var(--foreground);font:inherit;font-size:.75em}
 .week-day strong{font-size:1em}
@@ -146,7 +148,15 @@
   .app .sidebar-compact-brand{margin-bottom:48px}
 }
 @media(min-width:768px){.daily-verse::before{background-image:url('/images/tablet-verse-of-the-day.png')}}
-.typeset-app .daily-verse{height:clamp(14em,22vw,18em)}
-.typeset-app .daily-verse .verse-text{font-size:1.25em;line-height:1.35;text-wrap:pretty}
+.typeset-app .daily-verse{display:flex;flex-direction:column;gap:12px;height:250px;max-height:250px;min-height:0;padding:20px 24px 24px;font-size:16px}
+.daily-verse-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.typeset-app .daily-verse-heading h2{margin:0;font-size:.875em;font-weight:600;line-height:1.4;color:var(--foreground)}
+.daily-verse-heading .verse-quote{font-size:2em;line-height:1;height:.6em}
+.daily-verse-content{flex:1;min-height:0;overflow:hidden;border-radius:var(--radius-sm);padding-right:8px}
+.daily-verse-content:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.typeset-app .daily-verse blockquote{margin:0;max-width:85%}
+.daily-verse cite{color:var(--muted-foreground)}
+.typeset-app .daily-verse .verse-text{font-size:1em;line-height:1.5;text-wrap:pretty}
+@media(min-width:768px){.typeset-app .daily-verse{padding-inline:30px}.typeset-app .daily-verse blockquote{max-width:80%}}
 @keyframes chapter-date-fade{0%,100%{opacity:1}50%{opacity:.65}}
 @media(prefers-reduced-motion:no-preference){.day-chapters{animation:chapter-date-fade .5s ease-in-out}}

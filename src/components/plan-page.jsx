@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Check,ChevronLeft,ChevronRight} from 'lucide-react'
 import {Card} from './ui/card'
 import {Button} from './ui/button'
@@ -43,6 +43,28 @@ export function PlanPage({data,onChange,onRead,disabled}) {
   const selectedDate=dateForDay(clampDay(selectedDay),data.startDate)
   const dayCount=compactCalendar?5:7
   const week=daysForDate(selectedDate,data.startDate,totalDays,dayCount)
+  const calendarRef=useRef(null)
+  const calendarPages=useRef([])
+  const previous=week[0].day>1?daysForDate(dateForDay(week[0].day-1,data.startDate),data.startDate,totalDays,dayCount):null
+  const next=week[week.length-1].day<totalDays?daysForDate(dateForDay(week[week.length-1].day+1,data.startDate),data.startDate,totalDays,dayCount):null
+  const pages=[previous,week,next].filter(Boolean)
+  calendarPages.current=pages
+  useLayoutEffect(()=>{
+    const track=calendarRef.current
+    track.scrollLeft=previous?track.clientWidth:0
+  },[week[0].date,dayCount,data.startDate,totalDays])
+  useEffect(()=>{
+    const track=calendarRef.current
+    let timer
+    const settle=()=>{
+      const page=calendarPages.current[Math.round(track.scrollLeft/track.clientWidth)]
+      if(page)setSelectedDay(day=>page.some(entry=>entry.day===day)?day:Math.max(1,Math.min(totalDays,page[0].day)))
+    }
+    const scroll=()=>{clearTimeout(timer);timer=setTimeout(settle,200)}
+    const event='onscrollend' in track?'scrollend':'scroll'
+    track.addEventListener(event,event==='scrollend'?settle:scroll)
+    return()=>{clearTimeout(timer);track.removeEventListener(event,event==='scrollend'?settle:scroll)}
+  },[totalDays])
   const visibleDay=clampDay(selectedDay)
   const readings=plan[visibleDay-1].readings
   const read=completedChapters(data)
@@ -52,9 +74,9 @@ export function PlanPage({data,onChange,onRead,disabled}) {
       <div className="week-heading"><div><h1>Your {planName(data.planYears||1)} plan</h1><p className="muted">{data.planType==='chronological'?'Chronological order · Approximate historical sequence.':'Canonical order · From Genesis to Revelation.'}</p></div></div>
       <nav className="week-calendar" aria-label="Plan calendar">
         <Button variant="outline" size="icon" aria-label={compactCalendar?'Previous five days':'Previous week'} disabled={week[0].date<=data.startDate} onClick={()=>setSelectedDay(clampDay(selectedDay-dayCount))}><ChevronLeft/></Button>
-        <div className="week-days" style={{gridTemplateColumns:`repeat(${dayCount},minmax(0,1fr))`}}>{week.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
+        <div className="week-track" ref={calendarRef}>{pages.map(page=><div key={page[0].date} className="week-days" style={{gridTemplateColumns:`repeat(${dayCount},minmax(0,1fr))`}}>{page.map(entry=><button key={entry.date} className={`week-day ${entry.day===selectedDay?'selected':''}`} disabled={!entry.inPlan} onClick={()=>setSelectedDay(entry.day)} aria-pressed={entry.day===selectedDay} aria-label={`${formatDate(entry.date,{weekday:'long',month:'long',day:'numeric'})}${entry.inPlan?`, day ${entry.day}${data.completed.includes(entry.day)?', completed':''}`:', outside plan'}`}>
           <strong>{formatDate(entry.date,{weekday:'short'})}</strong><span>{formatDate(entry.date,{month:'short',day:'numeric'})}</span><span className={`calendar-completion ${data.completed.includes(entry.day)?'is-complete':''}`} aria-hidden="true">{data.completed.includes(entry.day)&&<Check/>}</span>
-        </button>)}</div>
+        </button>)}</div>)}</div>
         <Button variant="outline" size="icon" aria-label={compactCalendar?'Next five days':'Next week'} disabled={week[week.length-1].date>=dateForDay(totalDays,data.startDate)} onClick={()=>setSelectedDay(clampDay(selectedDay+dayCount))}><ChevronRight/></Button>
       </nav>
       <div className="selected-day-caption"><span>Day {visibleDay} of {totalDays} · {formatDate(selectedDate,{month:'long',day:'numeric',year:'numeric'})}</span><button onClick={()=>setSelectedDay(clampDay(planDay(currentDate,data.startDate)))}>Today</button></div>
