@@ -42,10 +42,11 @@
 .verse-note-drawer>header p{color:var(--muted-foreground);font-size:.875em}
 .verse-note-body{padding:20px 24px;overflow-y:auto;overscroll-behavior:contain}
 .verse-note-body p{margin-bottom:16px}
-.typeset-app .verse-note-body h3{margin:20px 0 10px;font-size:1em}
 .typeset-app .verse-note-body blockquote{padding:16px;margin:0 0 16px;border:0;background:var(--muted);border-radius:var(--radius-md)}
-.verse-note-body>a{color:var(--primary)}
-.verse-note-drawer>footer{padding:16px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.typeset-app .verse-note-body blockquote p{margin:0}
+.typeset-app .verse-note-body blockquote p+p{margin-top:10px}
+.verse-note-wording-label{display:block;margin-bottom:10px;color:var(--muted-foreground)}
+.verse-note-drawer>footer{padding:16px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px}
 @keyframes verse-drawer-in{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
 @keyframes verse-drawer-out{from{transform:translate(-50%,0)}to{transform:translate(-50%,100%)}}
 @media(prefers-reduced-motion:no-preference){.verse-note-drawer[data-state="open"]{animation:verse-drawer-in .25s ease-out}.verse-note-drawer[data-state="closed"]{animation:verse-drawer-out .2s ease-in}}
