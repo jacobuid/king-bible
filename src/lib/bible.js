@@ -3,7 +3,11 @@ import {books} from './plan.js'
 const ids='gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jon mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev'.split(' ')
 export const bibleBooks=books.map(([name,chapters],index)=>({id:ids[index],name,chapters,testament:index<39?'Old Testament':'New Testament'}))
 export const translations=[
-  {id:'eng_kjv',label:'King James Version (KJV)'},
+  {id:'eng_kjv',code:'kjv',label:'King James Version (KJV)',attribution:'Public-domain KJV text.',numbered:true},
+  {id:'eng_nkjv',code:'nkjv',label:'New King James Version (NKJV)',attribution:'New King James Version. Copyright Thomas Nelson.',numbered:true},
+  {id:'eng_esv',code:'esv',label:'English Standard Version (ESV)',attribution:'English Standard Version. Copyright Crossway.',numbered:false},
+  {id:'eng_nlt',code:'nlt',label:'New Living Translation (NLT)',attribution:'New Living Translation. Copyright Tyndale House Foundation.',numbered:false},
+  {id:'eng_niv',code:'niv',label:'New International Version (NIV)',attribution:'New International Version. Copyright Biblica.',numbered:false},
 ]
 const loadedByRequest=new WeakMap()
 export const bibleSource='https://github.com/thiagobodruk/bible'
@@ -21,19 +25,21 @@ export function adjacentChapter(reading,direction){
   return neighbor?{book:neighbor.name,chapter:direction>0?1:neighbor.chapters}:null
 }
 export async function fetchChapter(reading,translation='eng_kjv',{request=globalThis.fetch}={}){
-  if(!translations.some(item=>item.id===translation))throw Error('Translation is unavailable.')
+  const selected=translations.find(item=>item.id===translation)
+  if(!selected)throw Error('Translation is unavailable.')
   const location=normalizeReading(reading)
   const book=bibleBooks.find(book=>book.name===location.book)
   if(!loadedByRequest.has(request))loadedByRequest.set(request,new Map())
   const loadedBooks=loadedByRequest.get(request)
-  if(!loadedBooks.has(book.id))loadedBooks.set(book.id,(async()=>{
-    const response=await request(`${base}bible/kjv/${book.id}.json`,{signal:AbortSignal.timeout(10000)})
+  const key=`${translation}:${book.id}`
+  if(!loadedBooks.has(key))loadedBooks.set(key,(async()=>{
+    const response=await request(`${base}bible/${selected.code}/${book.id}.json`,{signal:AbortSignal.timeout(10000)})
     if(!response.ok)throw Error('Unable to load this book.')
     const data=await response.json()
     if(data.book!==book.name||!Array.isArray(data.chapters)||data.chapters.length!==book.chapters||data.chapters.some(chapter=>!Array.isArray(chapter)||!chapter.length||chapter.some(text=>typeof text!=='string'||!text.trim())))throw Error('Invalid Bible data.')
     return data
-  })().catch(error=>{loadedBooks.delete(book.id);throw error}))
-  const data=await loadedBooks.get(book.id)
-  const verses=data.chapters[location.chapter-1].map((text,index)=>({number:index+1,text:text.trim()}))
-  return {verses,translation:'King James Version (KJV)',attribution:'KJV text from thiagobodruk/bible.',licenses:[],attributionUrl:bibleSource}
+  })().catch(error=>{loadedBooks.delete(key);throw error}))
+  const data=await loadedBooks.get(key)
+  const verses=data.chapters[location.chapter-1].map((text,index)=>({number:selected.numbered?index+1:null,text:text.trim()}))
+  return {verses,translation:selected.label,attribution:selected.attribution,licenses:[],attributionUrl:bibleSource}
 }

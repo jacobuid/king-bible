@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/thiagobodruk/bible",
+  "commit": "4c8b8a4a7bd75fee381e1b55523b152191d6a1a5",
+  "file": "json/en_niv.json",
+  "sha256": "67899d361785d8b341c05d82e07f39c4d3e0d3b9fb3c5609b73cdefb74a589ab",
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31087
+}

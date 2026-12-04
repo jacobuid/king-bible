@@ -26,7 +26,7 @@ test('invalid locations are normalized and unknown translations fail before fetc
  await assert.rejects(fetchChapter({book:'Genesis',chapter:1},'not-a-translation'),/unavailable/)
  for(const other of ['eng_bsb','eng_webu'])await assert.rejects(fetchChapter({book:'Genesis',chapter:1},other),/unavailable/)
 })
-test('KJV is the only available translation',()=>assert.deepEqual(translations,[{id:'eng_kjv',label:'King James Version (KJV)'}]))
+test('the five requested translations are available',()=>assert.deepEqual(translations.map(item=>item.id),['eng_kjv','eng_nkjv','eng_esv','eng_nlt','eng_niv']))
 
 test('static KJV dataset covers all 66 books, 1189 chapters and 31102 verses',async()=>{
  let chapters=0,verses=0
@@ -56,4 +56,24 @@ test('failed or malformed book loads can be retried',async()=>{
   const chapter=await fetchChapter({book:'John',chapter:3},'eng_kjv',{request})
   assert.match(chapter.verses[15].text,/For God so loved the world/)
  }
+})
+
+test('all five datasets cover every book and chapter; switching versions keeps separate caches',async()=>{
+ let calls=0
+ const request=async url=>{calls++;return Response.json(JSON.parse(await readFile(`public${url}`,'utf8')))}
+ const firstLines=[]
+ for(const version of translations){
+  for(const book of bibleBooks){
+   const data=JSON.parse(await readFile(`public/bible/${version.code}/${book.id}.json`,'utf8'))
+   assert.equal(data.book,book.name);assert.equal(data.chapters.length,book.chapters)
+   assert.ok(data.chapters.every(chapter=>chapter.length>0&&chapter.every(text=>typeof text==='string'&&text.trim())))
+  }
+  const chapter=await fetchChapter({book:'John',chapter:5},version.id,{request})
+  assert.equal(chapter.translation,version.label)
+  firstLines.push(chapter.verses[0].text)
+  if(!version.numbered)assert.ok(chapter.verses.every(verse=>verse.number===null))
+ }
+ assert.equal(calls,5);assert.ok(new Set(firstLines).size>1)
+ await fetchChapter({book:'John',chapter:6},'eng_niv',{request})
+ assert.equal(calls,5)
 })
