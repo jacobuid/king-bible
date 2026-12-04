@@ -3,6 +3,7 @@ import {BookOpen,ChevronLeft,ChevronRight} from 'lucide-react'
 import {Card} from './ui/card'
 import {Button} from './ui/button'
 import {PassagePanel} from './passage-panel'
+import {VerseNoteDrawer} from './verse-note-drawer'
 import {translations,fetchChapter,normalizeReading,adjacentChapter} from '../lib/bible'
 
 export function BibleReader({reading,onNavigate}) {
@@ -27,7 +28,7 @@ export function BibleReader({reading,onNavigate}) {
       <Card className="scripture-card" aria-busy={loading}><div className="scripture-heading"><div><h2>{location.book} {location.chapter}</h2><p className="muted">{translations.find(item=>item.id===translation).label}</p></div></div>
         {loading&&<p role="status" className="muted">Loading chapter…</p>}
         {error&&<div role="alert"><p>{error}</p><Button variant="outline" onClick={()=>setRetry(value=>value+1)}>Try again</Button></div>}
-        {result&&<><article className="scripture-verses" aria-label={`${location.book} chapter ${location.chapter}`}>{result.verses.map((verse,index)=><p key={index}>{verse.number!==null&&<sup className="verse-number">{verse.number}</sup>}{verse.text||<span className="muted">This verse is not included in this translation.</span>}</p>)}</article><footer className="bible-attribution"><span>{result.translation} · {result.attribution}</span>{result.licenses.map((license,i)=><a key={i} href={license.url} target="_blank" rel="noreferrer">{license.name}</a>)}<a href={result.attributionUrl} target="_blank" rel="noreferrer">Bible text source</a></footer></>}
+        {result&&<><article className="scripture-verses" aria-label={`${location.book} chapter ${location.chapter}`}>{result.verses.map((verse,index)=><p key={index}>{verse.number!==null&&<sup className="verse-number">{verse.number}</sup>}{verse.omitted?<VerseNoteDrawer book={location.book} chapter={location.chapter} number={verse.number} translation={result.translation} source={result.numberingSource}/>:verse.text}</p>)}</article><footer className="bible-attribution"><span>{result.translation} · {result.attribution}</span>{result.licenses.map((license,i)=><a key={i} href={license.url} target="_blank" rel="noreferrer">{license.name}</a>)}<a href={result.attributionUrl} target="_blank" rel="noreferrer">Bible text source</a></footer></>}
       </Card><nav className="bible-chapter-nav" aria-label="Chapter navigation"><Button variant="outline" aria-label="Previous chapter" disabled={!previous} onClick={()=>go(previous)}><ChevronLeft/> Prev</Button><Button variant="outline" aria-label="Next chapter" disabled={!next} onClick={()=>go(next)}>Next <ChevronRight/></Button></nav>
     </div></div>
   </section>

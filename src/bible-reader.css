@@ -31,6 +31,24 @@
 .scripture-verses{line-height:var(--typeset-leading);overflow-wrap:break-word}
 .typeset-app .scripture-verses p{margin:0 0 .9em;white-space:pre-line}
 .verse-number{color:var(--muted-foreground);font-size:.7em;font-weight:600;margin-right:.6em;user-select:none}
+.verse-note-trigger{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--primary);vertical-align:middle}
+.verse-note-trigger svg{width:20px;height:20px}
+.verse-note-overlay{position:fixed;inset:0;z-index:60;background:var(--overlay);backdrop-filter:blur(3px)}
+.verse-note-drawer{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:61;width:min(100%,44rem);max-height:85dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:var(--popover-shadow);overflow:hidden}
+.verse-note-grip{display:grid;place-items:center;height:24px;touch-action:none}
+.verse-note-grip>span{width:44px;height:5px;background:var(--muted-foreground);opacity:.5;border-radius:99px}
+.verse-note-drawer>header{padding:8px 24px 18px;border-bottom:1px solid var(--border)}
+.typeset-app .verse-note-drawer h2{margin:0 0 4px}
+.verse-note-drawer>header p{color:var(--muted-foreground);font-size:.875em}
+.verse-note-body{padding:20px 24px;overflow-y:auto;overscroll-behavior:contain}
+.verse-note-body p{margin-bottom:16px}
+.typeset-app .verse-note-body h3{margin:20px 0 10px;font-size:1em}
+.typeset-app .verse-note-body blockquote{padding:16px;margin:0 0 16px;border:0;background:var(--muted);border-radius:var(--radius-md)}
+.verse-note-body>a{color:var(--primary)}
+.verse-note-drawer>footer{padding:16px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+@keyframes verse-drawer-in{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+@keyframes verse-drawer-out{from{transform:translate(-50%,0)}to{transform:translate(-50%,100%)}}
+@media(prefers-reduced-motion:no-preference){.verse-note-drawer[data-state="open"]{animation:verse-drawer-in .25s ease-out}.verse-note-drawer[data-state="closed"]{animation:verse-drawer-out .2s ease-in}}
 .bible-attribution{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--border);font-size:.75em;color:var(--muted-foreground)}
 .bible-attribution a{color:var(--link)}
 .bible-chapter-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}

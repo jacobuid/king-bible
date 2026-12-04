@@ -5,5 +5,22 @@
   "sha256": "cab9ee2ff083fd17411a30bebbb47afa02998f1a31be6d0fad844f9153c92829",
   "books": 66,
   "chapters": 1189,
-  "verses": 31045
+  "verses": 31045,
+  "postImportCorrections": {
+    "numberingAudit": "../numbering-audit.json",
+    "textRepairs": [
+      {
+        "book": "Numbers",
+        "chapter": 1,
+        "reason": "Restore table rows and introductory text lost by upstream extraction.",
+        "source": "https://www.biblegateway.com/passage/?search=Numbers%201&version=NLT"
+      },
+      {
+        "book": "Numbers",
+        "chapter": 2,
+        "reason": "Restore table rows and introductory text lost by upstream extraction.",
+        "source": "https://www.biblegateway.com/passage/?search=Numbers%202&version=NLT"
+      }
+    ]
+  }
 }
