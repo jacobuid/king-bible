@@ -1,6 +1,8 @@
 /* Card content uses horizontal layouts where the shadcn default is vertical. */
 .year-card,.testament,.reading,.quick-stats>div{flex-direction:row}
 .settings-card,.chapter-card{gap:0}
+.settings-sync-error{display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--muted)}
+.settings-sync-error>button{justify-self:start}
 .progress-awards{margin-top:32px;padding:24px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--card-foreground);text-align:center}
 .typeset-app .progress-awards>h2{margin:0 0 6px}
 .award-preview-toggle{margin-top:14px}
