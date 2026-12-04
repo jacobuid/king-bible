@@ -62,6 +62,7 @@
 .passage-panel.is-open .passage-panel-content{opacity:1;visibility:visible}
 .passage-panel-inner{display:flow-root;min-height:0;opacity:1;transition:opacity .15s ease}
 .passage-panel-inner.is-switching{opacity:0;pointer-events:none}
+.passage-book-grid,.chapter-number-grid{scroll-behavior:auto}
 .passage-panel-heading{padding-top:12px}
 @media(prefers-reduced-motion:reduce){.passage-panel,.passage-panel-content,.passage-panel-inner{transition:none}}
 .passage-panel-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:36px}

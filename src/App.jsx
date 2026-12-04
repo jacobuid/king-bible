@@ -18,6 +18,7 @@ import {planPace} from './lib/calendar'
 import {loadCloudProgress,cloudSyncErrorMessage} from './lib/progress-sync'
 import {CloudSyncError} from './components/cloud-sync-error'
 import {useBottomNavHeight} from './lib/use-bottom-nav-height'
+import {loadReadingPosition,saveReadingPosition} from './lib/reading-position'
 import {TextSizeControl} from './components/text-size-control'
 import {PlanPage} from './components/plan-page'
 import {BibleReader} from './components/bible-reader'
@@ -40,9 +41,10 @@ function SignedInApp({auth,textSize,setTextSize,appearance,setAppearance}){
  useBottomNavHeight(bottomNavRef)
  const url=useLocation(),navigate=useNavigate()
  const route=resolveRoute(url.pathname),tab=route?.tab||'NotFound'
- const lastReading=useRef({book:'Genesis',chapter:1})
- const reading=route?.reading||lastReading.current
- useEffect(()=>{if(route?.reading)lastReading.current=route.reading},[url.pathname])
+ const lastReading=useRef(null)
+ if(!lastReading.current)lastReading.current=loadReadingPosition(auth.user.id)
+ const reading=tab==='Bible'&&url.pathname==='/bible'?lastReading.current:route?.reading||lastReading.current
+ useEffect(()=>{if(tab==='Bible'){lastReading.current=reading;saveReadingPosition(auth.user.id,reading)}},[url.pathname,auth.user.id])
  useEffect(()=>{window.scrollTo({top:0,behavior:'auto'});document.title=tab==='Bible'?reading.book+' '+reading.chapter+' · King Bible':tab+' · King Bible'},[url.pathname])
  const setTab=name=>navigate(name==='Bible'?chapterPath(reading):pagePaths[name])
  const openReading=next=>navigate(chapterPath(next))
