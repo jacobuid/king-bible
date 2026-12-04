@@ -31,6 +31,12 @@
 .scripture-verses{line-height:var(--typeset-leading);overflow-wrap:break-word}
 .typeset-app .scripture-verses p{margin:0 0 .9em;white-space:pre-line}
 .verse-number{color:var(--muted-foreground);font-size:.7em;font-weight:600;margin-right:.6em;user-select:none}
+.typeset-app .scripture-study-word{display:inline;min-height:0;min-width:0;margin:0;padding:0;border:0;border-radius:2px;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:inherit;white-space:pre-wrap;vertical-align:baseline;box-shadow:none;cursor:pointer}
+.typeset-app .scripture-study-word:hover{background:var(--muted);text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:.2em}
+.typeset-app .scripture-study-word:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.strongs-definitions section+section{border-top:1px solid var(--border);margin-top:20px;padding-top:20px}
+.typeset-app .strongs-definitions h3{margin:0 0 8px}
+.typeset-app .strongs-definitions p{margin:0 0 12px}
 .verse-note-trigger{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;vertical-align:middle}
 .verse-note-solid-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);font-size:28px;font-weight:700;font-style:normal;line-height:1}
 .verse-note-overlay{position:fixed;inset:0;z-index:60;background:var(--overlay);backdrop-filter:blur(3px)}

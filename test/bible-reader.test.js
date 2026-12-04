@@ -17,7 +17,7 @@ after(async()=>{if(original===undefined)delete globalThis.localStorage;else glob
 function render(book,chapter){return renderToStaticMarkup(React.createElement(BibleReader,{reading:{book,chapter},onNavigate(){}}))}
 
 test('saved translation is restored on new reader mounts and different chapters',()=>{
- for(const version of ['eng_kjv','eng_nkjv','eng_esv','eng_nlt','eng_niv']){
+ for(const version of ['eng_kjv','eng_kjv_study','eng_nkjv','eng_esv','eng_nlt','eng_niv']){
   globalThis.localStorage={getItem(key){assert.equal(key,'king-bible:translation');return version}}
   for(const reading of [['Genesis',1],['John',3]])assert.match(render(...reading),new RegExp(`value="${version}" selected=""`))
  }

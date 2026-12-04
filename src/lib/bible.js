@@ -4,6 +4,7 @@ const ids='gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est j
 export const bibleBooks=books.map(([name,chapters],index)=>({id:ids[index],name,chapters,testament:index<39?'Old Testament':'New Testament'}))
 export const translations=[
   {id:'eng_kjv',code:'kjv',label:'King James Version (KJV)',attribution:'Public-domain KJV text.',numbered:true},
+  {id:'eng_kjv_study',code:'kjv-study',label:'KJV (Study)',attribution:'KJV text and word tags: CrossWire Bible Society / Bible Foundation. Dictionaries: Open Scriptures, CC-BY-SA.',numbered:true,study:true},
   {id:'eng_nkjv',code:'nkjv',label:'New King James Version (NKJV)',attribution:'New King James Version. Copyright Thomas Nelson.',numbered:true},
   {id:'eng_esv',code:'esv',label:'English Standard Version (ESV)',attribution:'English Standard Version. Copyright Crossway.',numbered:true},
   {id:'eng_nlt',code:'nlt',label:'New Living Translation (NLT)',attribution:'New Living Translation. Copyright Tyndale House Foundation.',numbered:true},
@@ -42,8 +43,16 @@ export async function fetchChapter(reading,translation='eng_kjv',{request=global
   const data=await loadedBooks.get(key)
   const labels=data.verseLabels?.[location.chapter]
   if(labels&&labels.length!==data.chapters[location.chapter-1].length)throw Error('Invalid verse numbering.')
-  const verses=data.chapters[location.chapter-1].map((text,index)=>({number:labels?labels[index].replace('-', '\u2013'):index+1,text:text.trim()}))
+  const verses=data.chapters[location.chapter-1].map((text,index)=>{
+    const verse={number:labels?labels[index].replace('-', '\u2013'):index+1,text:text.trim()}
+    if(selected.study){
+      const tokens=data.study?.[location.chapter-1]?.[index]
+      if(!Array.isArray(tokens)||tokens.some(token=>typeof token.text!=='string'||token.strongs?.some(id=>! /^[HG][1-9]\d*$/.test(id)))||tokens.map(token=>token.text).join('').trim()!==verse.text)throw Error('Invalid study word mapping.')
+      verse.tokens=tokens
+    }
+    return verse
+  })
   for(const number of data.omittedVerses?.[location.chapter]||[])verses.push({number,text:'',omitted:true})
   verses.sort((a,b)=>parseInt(a.number)-parseInt(b.number))
-  return {verses,translation:selected.label,attribution:selected.attribution,licenses:[],attributionUrl:bibleSource,numberingSource:data.numberingSources?.[location.chapter]}
+  return {verses,translation:selected.label,attribution:selected.attribution,licenses:[],attributionUrl:selected.study?'https://github.com/openscriptures/strongs':bibleSource,numberingSource:data.numberingSources?.[location.chapter]}
 }

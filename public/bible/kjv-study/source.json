@@ -1,0 +1,23 @@
+{
+  "dictionaryRepository": "https://github.com/openscriptures/strongs",
+  "dictionaryRevision": "0acd2f251c2d35ff8db2dece4e0593979d3ac223",
+  "taggingRepository": "https://github.com/scrollmapper/bible_databases",
+  "taggingRevision": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "verseCount": 31102,
+  "taggedCount": 349095,
+  "unavailableDictionaryIds": [],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openscriptures/strongs/0acd2f251c2d35ff8db2dece4e0593979d3ac223/greek/strongs-greek-dictionary.js",
+      "sha256": "7624ee738ae47e80f1a352223e28a26d011c9cd4898822cee52f47a010c04efd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openscriptures/strongs/0acd2f251c2d35ff8db2dece4e0593979d3ac223/hebrew/strongs-hebrew-dictionary.js",
+      "sha256": "5ce6aeed551c709f49bcfa341cadf2f34bc7599b85d9de9e6ac2ecbf60fc3739"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/en/KJV/KJV-osis.json",
+      "sha256": "e4b94058829cf1c67a29b9af1829916984f1554fb9617e49b88c48706ee4a94e"
+    }
+  ]
+}

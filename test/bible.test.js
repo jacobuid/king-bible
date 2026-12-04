@@ -26,7 +26,7 @@ test('invalid locations are normalized and unknown translations fail before fetc
  await assert.rejects(fetchChapter({book:'Genesis',chapter:1},'not-a-translation'),/unavailable/)
  for(const other of ['eng_bsb','eng_webu'])await assert.rejects(fetchChapter({book:'Genesis',chapter:1},other),/unavailable/)
 })
-test('the five requested translations are available',()=>assert.deepEqual(translations.map(item=>item.id),['eng_kjv','eng_nkjv','eng_esv','eng_nlt','eng_niv']))
+test('the requested translations and KJV study edition are available',()=>assert.deepEqual(translations.map(item=>item.id),['eng_kjv','eng_kjv_study','eng_nkjv','eng_esv','eng_nlt','eng_niv']))
 
 test('static KJV dataset covers all 66 books, 1189 chapters and 31102 verses',async()=>{
  let chapters=0,verses=0
@@ -58,7 +58,7 @@ test('failed or malformed book loads can be retried',async()=>{
  }
 })
 
-test('all five datasets cover every book and chapter; switching versions keeps separate caches',async()=>{
+test('all translation datasets cover every book and chapter; switching versions keeps separate caches',async()=>{
  let calls=0
  const request=async url=>{calls++;return Response.json(JSON.parse(await readFile(`public${url.split('?')[0]}`,'utf8')))}
  const firstLines=[]
@@ -73,9 +73,9 @@ test('all five datasets cover every book and chapter; switching versions keeps s
   firstLines.push(chapter.verses[0].text)
   assert.ok(chapter.verses.every(verse=>verse.number!==null))
  }
- assert.equal(calls,5);assert.ok(new Set(firstLines).size>1)
+ assert.equal(calls,translations.length);assert.ok(new Set(firstLines).size>1)
  await fetchChapter({book:'John',chapter:6},'eng_niv',{request})
- assert.equal(calls,5)
+ assert.equal(calls,translations.length)
 })
 
 test('verified modern numbering keeps John 5:5 after omitted 5:4 and Acts 8:38 after omitted 8:37',async()=>{
