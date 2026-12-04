@@ -1,6 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
 import {Dialog} from 'radix-ui'
-import {Info} from 'lucide-react'
 import {Button} from './ui/button'
 import {fetchChapter} from '../lib/bible'
 import {createVerseNote} from '../lib/verse-notes'
@@ -17,7 +16,7 @@ export function VerseNoteDrawer({book,chapter,number,translation,source}){
     return()=>{active=false}
   },[open,book,chapter,number])
   return <Dialog.Root open={open} onOpenChange={setOpen}>
-    <Dialog.Trigger asChild><button className="verse-note-trigger" aria-label={`About ${reference} in ${translation}`}><Info aria-hidden="true"/></button></Dialog.Trigger>
+    <Dialog.Trigger asChild><button className="verse-note-trigger" aria-label={`About ${reference} in ${translation}`}><span className="verse-note-solid-icon" aria-hidden="true">i</span></button></Dialog.Trigger>
     <Dialog.Portal container={typeof document==='undefined'?undefined:document.querySelector('.typeset-app')}>
       <Dialog.Overlay className="verse-note-overlay"/>
       <Dialog.Content className="verse-note-drawer">

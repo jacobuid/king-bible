@@ -31,8 +31,8 @@
 .scripture-verses{line-height:var(--typeset-leading);overflow-wrap:break-word}
 .typeset-app .scripture-verses p{margin:0 0 .9em;white-space:pre-line}
 .verse-number{color:var(--muted-foreground);font-size:.7em;font-weight:600;margin-right:.6em;user-select:none}
-.verse-note-trigger{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--primary);vertical-align:middle}
-.verse-note-trigger svg{width:20px;height:20px}
+.verse-note-trigger{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;vertical-align:middle}
+.verse-note-solid-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);font-size:28px;font-weight:700;font-style:normal;line-height:1}
 .verse-note-overlay{position:fixed;inset:0;z-index:60;background:var(--overlay);backdrop-filter:blur(3px)}
 .verse-note-drawer{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:61;width:min(100%,44rem);max-height:85dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-bottom:0;border-radius:28px 28px 0 0;box-shadow:var(--popover-shadow);overflow:hidden}
 .verse-note-grip{display:grid;place-items:center;height:24px;touch-action:none}
