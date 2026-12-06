@@ -8,7 +8,9 @@ const issuer='https://kingauth.app/api/browser'
 const {privateKey,publicKey}=await generateKeyPair('EdDSA',{extractable:true})
 const key={...await exportJWK(publicKey),kid:'test-key',alg:'EdDSA',use:'sig'}
 const originalFetch=globalThis.fetch
+let keyReads=0
 globalThis.fetch=async(url,options)=>{
+ keyReads++
  assert.equal(String(url),`${issuer}/jwks`,'Access passes must use signature verification, not the opaque-session endpoint')
  assert.equal(new Headers(options.headers).get('Origin'),origin)
  return Response.json({keys:[key]})
@@ -44,4 +46,11 @@ test('invalid, expired, wrong-origin and unverified access passes cannot reach D
   const response=await worker.fetch(request(token),{WEB_ORIGINS:origin,DB})
   assert.equal(response.status,401);assert.equal(DB.calls.length,0)
  }
+})
+
+test('signing keys are reused across API requests',async()=>{
+ const DB=database(null),env={WEB_ORIGINS:origin,DB}
+ await worker.fetch(request(await pass()),env)
+ await worker.fetch(request(await pass()),env)
+ assert.equal(keyReads,1)
 })

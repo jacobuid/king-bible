@@ -16,6 +16,7 @@ export async function loadCloudProgress(api,getAccessToken,{request=globalThis.f
   try{
     return await Promise.race([deadline,(async()=>{
       const token=await getAccessToken()
+      if(!token)throw Object.assign(Error('Sign in to sync your progress.'),{status:401})
       if(controller.signal.aborted)throw Error('Cloud progress timed out')
       const response=await request(`${api}/api/progress`,{headers:{Authorization:`Bearer ${token}`},signal:controller.signal})
       if(!response.ok)throw Object.assign(Error('Cloud progress unavailable'),{status:response.status})

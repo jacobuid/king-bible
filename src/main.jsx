@@ -13,4 +13,4 @@ applyAppearance(loadAppearance())
 const base=import.meta.env.BASE_URL
 const restored=new URLSearchParams(location.search).get('_route')
 if(restored?.startsWith('/')&&!restored.startsWith('//'))history.replaceState(null,'',base+restored.slice(1))
-createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter basename={base}><AuthProvider appName="King Bible" appPath={new URL(import.meta.env.BASE_URL,location.href).pathname}><App/></AuthProvider></BrowserRouter></React.StrictMode>)
+createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter basename={base}><AuthProvider sessionCheck="startup" appName="King Bible" appPath={new URL(import.meta.env.BASE_URL,location.href).pathname}><App/></AuthProvider></BrowserRouter></React.StrictMode>)

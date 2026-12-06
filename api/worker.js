@@ -1,5 +1,14 @@
 import {createKingAuthVerifier} from '@jacobuid/king-auth/verifier'
 import {validProgress} from '../src/lib/plan.js'
+const verifiers=new Map()
+function verifier(origin){
+ let auth=verifiers.get(origin)
+ if(!auth){
+  auth=createKingAuthVerifier({origin,verification:'access-pass',allowLocalhost:origin==='http://localhost:5173'})
+  verifiers.set(origin,auth)
+ }
+ return auth
+}
 export default {async fetch(request,env){
  if(new URL(request.url).pathname==='/api/health'&&request.method==='GET'){
   try{await env.DB.prepare('SELECT user_id FROM bible_progress LIMIT 1').all();return Response.json({ok:true},{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({ok:false},{status:503,headers:{'Cache-Control':'no-store'}})}
@@ -11,7 +20,7 @@ export default {async fetch(request,env){
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
  if(new URL(request.url).pathname!=='/api/progress')return reply({error:'Not found'},404)
  try{
- const session=await createKingAuthVerifier({origin,verification:'access-pass',allowLocalhost:origin==='http://localhost:5173'}).getSession(request)
+ const session=await verifier(origin).getSession(request)
  if(!session?.user?.id||!session.user.emailVerified)return reply({error:'Sign in with a verified King account.'},401)
  const id=session.user.id
  if(request.method==='GET'){const row=await env.DB.prepare('SELECT data FROM bible_progress WHERE user_id = ?').bind(id).first();return reply(row?JSON.parse(row.data):null)}

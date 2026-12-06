@@ -34,3 +34,9 @@ test('authentication failures retain their status for an actionable error popup'
   return true
  })
 })
+
+test('missing access pass never sends an anonymous progress request',async()=>{
+ let sent=false
+ await assert.rejects(loadCloudProgress('https://api.example',async()=>null,{request:async()=>{sent=true}}),{status:401})
+ assert.equal(sent,false)
+})

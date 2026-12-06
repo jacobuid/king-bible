@@ -54,3 +54,23 @@ Without `VITE_API_URL`, sign-in is still required but progress is browser-local.
 The shadcn component sources live in `src/components/ui`; configuration is in `components.json`. Add components with `npx shadcn@latest add <component>`.
 
 Reading awards are recorded when the final unread chapter completes the selected plan. Gold = one year, silver = two years, bronze = three years. The completion year determines the badge date range (for example, the 2026 three-year award reads 2024-2026). Award history remains after unchecking chapters or changing plan order/duration, and syncs with the progress payload. Existing saves without award history remain valid; historical completion dates are not inferred. The artwork sets cover 2026 through 2030, with a generic award icon for later years until dated artwork is added.
+
+## Remembered sign-in and API authentication
+
+The King Auth sign-in form offers remembered sessions for up to three years.
+The SDK owns browser credential storage. Apps check the session at startup, not
+on every focus event. Normal API calls obtain cached short-lived access passes
+with `getAccessToken()`; the SDK renews them on demand without resubmitting a
+password. API backends verify signatures locally and reuse their signing-key caches.
+Explicit password-confirmation flows remain centrally verified.
+
+Access passes last at most 30 minutes and never outlive the remembered session.
+Revocation may therefore take up to 30 minutes to reach an API. Logout clears the
+current browser credential; expiry, revocation, or cleared browser storage can
+require another sign-in. Renewal does not extend the fixed three-year deadline.
+Keep frontend and backend token modes aligned when deploying. No opaque-session
+fallback is allowed for normal API requests.
+
+Current GitHub Pages / workers.dev URLs retain SDK-managed browser storage.
+Moving long-term credentials to HttpOnly cookies requires a same-site hosting
+change and is not part of this rollout.
